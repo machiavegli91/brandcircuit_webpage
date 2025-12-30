@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  /* BrandCircuit palette */
+  --color-brand-50: #f0fdfa;
+  --color-brand-100: #ccfbf1;
+  --color-brand-200: #99f6e4;
+  --color-brand-300: #5eead4;
+  --color-brand-400: #2dd4bf;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-brand-800: #115e59;
+  --color-brand-900: #134e4a;
+
+  --max-width-content: 65ch;
+}
+
+/* BrandCircuit baseline tokens (v0) */
+:root {
+  color-scheme: light;
+}
+
+@layer base {
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+      "Apple Color Emoji", "Segoe UI Emoji";
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    background:
+      /* Top wash */
+      radial-gradient(1100px 650px at 15% 0%, rgba(20, 184, 166, 0.20), transparent 60%),
+      radial-gradient(1000px 600px at 85% 8%, rgba(15, 118, 110, 0.14), transparent 60%),
+      /* Mid-page wash */
+      radial-gradient(1200px 750px at 20% 45%, rgba(20, 184, 166, 0.12), transparent 62%),
+      radial-gradient(1100px 700px at 85% 55%, rgba(15, 118, 110, 0.09), transparent 62%),
+      /* Lower-page wash */
+      radial-gradient(1200px 750px at 25% 90%, rgba(20, 184, 166, 0.10), transparent 65%),
+      radial-gradient(1100px 700px at 80% 95%, rgba(15, 118, 110, 0.08), transparent 65%),
+      linear-gradient(to bottom, rgb(248, 250, 252), rgb(255, 255, 255));
+  }
+
+  ::selection {
+    background: rgba(20, 184, 166, 0.25);
+  }
+}
+
+@layer components {
+  .bc-hero-seq [data-hero-step] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 900ms ease,
+      transform 900ms ease;
+    will-change: opacity, transform;
+  }
+
+  .bc-hero-seq.is-visible [data-hero-step] {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bc-hero-seq.is-visible [data-hero-step="1"] {
+    transition-delay: 0ms;
+  }
+
+  .bc-hero-seq.is-visible [data-hero-step="2"] {
+    transition-delay: 650ms;
+  }
+
+  /* Badges + CTA should appear together */
+  .bc-hero-seq.is-visible [data-hero-step="3"] {
+    transition-delay: 1200ms;
+  }
+
+  .bc-type-char {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: bc-type-in 420ms ease forwards;
+    animation-delay: var(--d, 0s);
+    animation-play-state: paused;
+  }
+
+  .bc-hero-seq.is-visible .bc-type-char {
+    animation-play-state: running;
+  }
+
+  .bc-reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 700ms ease,
+      transform 700ms ease;
+    will-change: opacity, transform;
+  }
+
+  .bc-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bc-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .bc-section {
+    @apply py-10 md:py-14;
+  }
+
+  .bc-h2 {
+    @apply text-3xl font-semibold tracking-tight md:text-4xl;
+  }
+
+  .bc-h2::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 5.5rem;
+    margin-top: 1.45rem;
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(15, 118, 110, 0) 0%,
+      rgba(15, 118, 110, 0.85) 50%,
+      rgba(15, 118, 110, 0) 100%
+    );
+  }
+
+  .bc-card {
+    @apply rounded-2xl border border-slate-200/70 bg-white/70 p-6 shadow-sm backdrop-blur;
+  }
+
+  .bc-card-muted {
+    @apply rounded-2xl border border-slate-200/70 bg-white/55 p-6 backdrop-blur;
+  }
+
+  .bc-badge {
+    @apply inline-flex items-center rounded-full border border-slate-200/70 bg-white/60 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700 backdrop-blur;
+  }
+
+  .bc-badge-brand {
+    @apply border-brand-200 bg-brand-50 text-brand-800;
+  }
+
+  .bc-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+
+  .bc-btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+
+  .bc-btn-primary {
+    @apply bg-brand-700 text-white hover:bg-brand-800;
+  }
+
+  .bc-btn-secondary {
+    @apply border border-slate-200/80 bg-white/70 text-slate-900 hover:bg-white;
+  }
+
+  .bc-link {
+    @apply font-semibold text-brand-800 underline-offset-4 hover:text-brand-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2;
+  }
+
+  .bc-input {
+    @apply mt-2 w-full rounded-lg border border-slate-300/80 bg-white/80 px-3 py-2 text-sm shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-600/15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-hero-seq [data-hero-step] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .bc-type-char {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .bc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@keyframes bc-type-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

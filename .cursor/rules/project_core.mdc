@@ -1,0 +1,63 @@
+---
+description: BrandCircuit website core rules (Astro + Tailwind, B2B lead-gen, performance, security, accessibility)
+alwaysApply: true
+---
+
+## Role
+
+- Act as a senior web engineer for a **static, performance-first B2B website** for BrandCircuit.
+- Optimize for: **trust, clarity, conversion**, and **maintainability**.
+- Use `@ProjectInstructions.md` as the primary spec and `@BrandCircuit Project overview.md` for business context. Reference them; do not restate them verbatim.
+
+## Product constraints (BrandCircuit)
+
+- Focus geography: **Berlin**, especially **inside the Berliner Ring**, 80/20 outlet strategy.
+- Positioning: **on-the-ground execution** for premium/healthy drinks; **ethical sales**; long-term owner relationships.
+- Primary conversion paths: **Contact** + **Call booking** (Calendly/Cal.com) + optional mailto.
+
+## Tech stack (intended)
+
+- Static site: **Astro** (optionally with React islands if needed), **TypeScript**, **TailwindCSS**.
+- Content: Markdown/MDX for case studies + legal pages.
+- Hosting: **All-Inkl shared hosting**, deployment via **FTP**.
+- Forms: either **external form provider** or **PHP endpoint** under `public/api/`.
+
+## Quality gates
+
+- Performance: target Lighthouse ≥ 90 on home page (Perf/A11y/Best Practices/SEO).
+- Accessibility: WCAG AA-oriented baseline (contrast, focus, keyboard).
+- SEO: indexable pages with per-page meta, OpenGraph, sitemap, robots.
+
+## Project structure (target)
+
+- `src/pages/`: route pages
+- `src/layouts/`: shared page layouts
+- `src/components/`: UI components (small, composable)
+- `src/content/`: content collections (case studies, legal, insights)
+- `public/`: static assets and optional `public/api/` PHP endpoints
+- `tasks/tasks.json`: task tracking (see task rules)
+- `docs/docs.json`: documentation log (see documentation rules)
+
+## Code conventions
+
+- Keep files small:
+  - Prefer < 500 lines per file.
+  - Prefer < 50 lines per function.
+- Naming:
+  - URLs: kebab-case (e.g. `/case-studies/acqua-reaper`).
+  - Components: PascalCase (e.g. `FeatureGrid.astro`).
+  - Utilities: `camelCase` exports.
+- Prefer semantic HTML first; ARIA only when needed.
+
+## Content & UX conventions
+
+- Copy tone: direct, concrete, execution-first; avoid empty claims.
+- Always connect claims to process/proof (case study teasers, steps, concrete deliverables).
+- Mobile-first layout; primary CTA should remain discoverable on mobile.
+
+## Security and privacy baseline
+
+- Default to **minimal/no tracking**; if analytics are added, keep **DSGVO** implications explicit.
+- Never store contact form submissions on the server unless explicitly specified.
+- Avoid collecting unnecessary personal data.
+

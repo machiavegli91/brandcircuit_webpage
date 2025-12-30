@@ -1,0 +1,41 @@
+---
+description: Accessibility audits and compliance (WCAG AA-oriented) for BrandCircuit
+alwaysApply: false
+---
+
+## Non-negotiables
+
+- Keyboard-only navigation works end-to-end.
+- Focus states are visible and consistent.
+- Color contrast meets WCAG AA targets (aim for ≥ 4.5:1 for normal text).
+- Touch targets are large enough (≥ 44×44px).
+
+## Semantic HTML first
+
+- Use semantic landmarks:
+  - `header`, `nav`, `main`, `footer`
+  - headings in order (no skipped levels unless necessary)
+- Prefer native controls (`button`, `a`, `input`, `label`) over divs with ARIA.
+
+## Forms
+
+- Every input has:
+  - visible label (or equivalent accessible name)
+  - clear error messages
+  - error association (`aria-describedby`) when applicable
+- Validate on client and server (if PHP endpoint).
+
+## Media
+
+- Images: meaningful `alt` text; decorative images use empty `alt`.
+- Avoid embedding critical text in images without text equivalents.
+
+## Testing checklist
+
+- Tab through the whole page; verify focus order and no traps.
+- Screen reader sanity check:
+  - headings list makes sense
+  - buttons/links have clear names
+  - form errors announced
+- Lighthouse accessibility audit on key pages (home + contact).
+

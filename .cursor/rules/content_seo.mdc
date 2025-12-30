@@ -1,0 +1,45 @@
+---
+alwaysApply: false
+---
+
+## Tone and messaging
+
+- Tone: direct, concrete, execution-first.
+- Avoid vague marketing claims; tie statements to process/proof.
+- Prioritize: outcomes, workflow clarity, and credibility.
+
+## Local SEO (Berlin wedge)
+
+- Use truthful local signals:
+  - Berlin, Spätis, Berliner Ring, LEH/Supermarkets (when relevant).
+- Keep pages focused: one primary intent per page (services vs process vs case study).
+
+## Metadata rules
+
+- Title: concise; include BrandCircuit and Berlin where appropriate.
+- Meta description: < 160 characters, describes what the page enables.
+- Headings: one H1 per page; structured H2/H3 for scannability.
+
+## Internal linking
+
+- Link:
+  - Services → Process
+  - Services/Process → Case Studies
+  - Case Studies → Contact
+- Use descriptive anchor text (no “click here”).
+
+## Case study template (minimum viable)
+
+- Sections:
+  - Situation (before)
+  - Goal
+  - Actions (steps executed)
+  - Results (quantitative if available; otherwise qualitative + “in progress”)
+  - Learnings
+  - CTA (contact/call)
+
+## Image + accessibility content
+
+- Every image must have a meaningful `alt` or empty alt when decorative.
+- No text-only information in images without equivalent text nearby.
+

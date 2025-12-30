@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout
+  title="Kontakt · BrandCircuit"
+  description="Kontaktformular für BrandCircuit. Minimal, DSGVO-bewusst: Name, Firma (optional), E-Mail, Nachricht."
+>
+  <Hero
+    eyebrow="Kontakt"
+    heading="Lasst uns kurz klären, ob wir zusammenpassen."
+    subheading="Schreibt uns die Basics — wir antworten schnell und konkret. Keine unnötigen Daten, kein Spam-Tracking."
+    primaryCta={{ href: '/call', label: 'Call buchen' }}
+    secondaryCta={{ href: 'mailto:hello@brandcircuit.de', label: 'Mail schreiben' }}
+  />
+
+  <section class="py-10">
+    <h2 class="bc-h2">Kontaktformular</h2>
+
+    <form
+      class="mt-6 grid gap-4 rounded-3xl border border-slate-200/70 bg-white/70 p-7 shadow-sm backdrop-blur md:p-8"
+      method="post"
+      action="/api/contact.php"
+    >
+      <div class="grid gap-4 md:grid-cols-2">
+        <div>
+          <label class="text-sm font-semibold text-slate-950" for="name">Name</label>
+          <input
+            class="bc-input"
+            id="name"
+            name="name"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-slate-950" for="email">E-Mail</label>
+          <input
+            class="bc-input"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold text-slate-950" for="company">Firma (optional)</label>
+        <input
+          class="bc-input"
+          id="company"
+          name="company"
+          autocomplete="organization"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold text-slate-950" for="message">Nachricht</label>
+        <textarea
+          class="bc-input min-h-32"
+          id="message"
+          name="message"
+          required
+        ></textarea>
+        <p class="mt-2 text-xs text-slate-500">
+          Tipp: Produkt, Zielkunde, aktueller Stand, gewünschter Berlin-Fokus.
+        </p>
+      </div>
+
+      <div class="hidden" aria-hidden="true">
+        <label class="text-sm font-semibold text-slate-950" for="website">Website</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <button
+          class="bc-btn bc-btn-primary"
+          type="submit"
+        >
+          Nachricht senden
+        </button>
+
+        <div class="text-xs text-slate-500">
+          Versand erfolgt serverseitig. Keine Speicherung der Anfrage auf der Website.
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="py-10">
+    <h2 class="bc-h2">Alternativen</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <a
+        class="bc-card block transition hover:-translate-y-0.5 hover:border-slate-300/70 hover:bg-white hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+        href="mailto:hello@brandcircuit.de"
+      >
+        <div class="text-sm font-semibold text-slate-950">E-Mail</div>
+        <div class="mt-2 text-sm text-slate-600">hello@brandcircuit.de</div>
+      </a>
+      <a
+        class="bc-card block transition hover:-translate-y-0.5 hover:border-slate-300/70 hover:bg-white hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+        href="/call"
+      >
+        <div class="text-sm font-semibold text-slate-950">Call buchen</div>
+        <div class="mt-2 text-sm text-slate-600">Kurz Fit + nächsten Schritt klären.</div>
+      </a>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Wenn ihr schnell starten wollt"
+    description="Wir können innerhalb kurzer Zeit einen sauberen Berlin-Pilot aufsetzen — mit Fokus, Umsetzung und Reporting."
+    primaryCta={{ href: '/call', label: 'Call buchen' }}
+    secondaryCta={{ href: '/services', label: 'Services' }}
+  />
+</BaseLayout>
+
+

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Sitemap location (update domain via `SITE` in `astro.config.mjs` if needed)
+Sitemap: https://brandcircuit.de/sitemap.xml
+
+

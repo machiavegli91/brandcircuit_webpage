@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const meta = {
+  title: 'Datenschutzerklärung | BrandCircuit',
+  description: 'Informationen zur Verarbeitung Ihrer personenbezogenen Daten gemäß DSGVO.',
+  robots: 'noindex, nofollow',
+};
+---
+
+<BaseLayout {...meta}>
+  <section class="bc-section">
+    <div class="mx-auto max-w-3xl text-center">
+      <h1 class="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">Datenschutzerklärung</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 md:text-lg">
+        BrandCircuit befindet sich derzeit in Gründung. Bis zur finalen rechtlichen Struktur erfolgt der Betrieb dieser Website
+        (inkl. Hosting und technische Verantwortung) durch die <strong>Era Digitalis GmbH</strong>.
+      </p>
+    </div>
+
+    <div class="mx-auto mt-12 grid max-w-4xl gap-8">
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Verantwortliche Stelle</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Verantwortlich für die Datenverarbeitung auf dieser Website ist:<br />
+          <strong>Era Digitalis GmbH</strong>, <span class="text-slate-500">[Straße Hausnummer], [PLZ Ort]</span>, Deutschland<br />
+          E-Mail: <a class="bc-link" href="mailto:hello@brandcircuit.de">hello@brandcircuit.de</a>
+        </p>
+        <p class="mt-3 text-sm text-slate-700">
+          <span class="font-semibold">Projekt / Marke:</span> BrandCircuit (in Gründung)
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Hosting</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Hosting-Anbieter: <strong>All-Inkl.com – Neue Medien Münnich</strong>, Hauptstraße 68, 02742 Friedersdorf.<br />
+          Datenschutzhinweise: <a class="bc-link" href="https://all-inkl.com/datenschutzinformationen/" target="_blank" rel="noopener noreferrer">https://all-inkl.com/datenschutzinformationen/</a>.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Sofern erforderlich: Art. 28 DSGVO (Auftragsverarbeitung).
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Zugriffsdaten / Server-Logfiles</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum/Uhrzeit, aufgerufene Seite, User-Agent)
+          in Server-Logfiles zur Bereitstellung, Stabilität und Sicherheit.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. Speicherdauer: nach Einstellungen des Hosters.
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Kontaktformular</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Bei Kontaktaufnahme über das Formular verarbeiten wir: Name, E-Mail, optional Firma, Nachricht – zur Bearbeitung Ihrer Anfrage.
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen/Vertrag) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse).
+        </p>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+          <div class="rounded-2xl border border-slate-200/70 bg-white/60 p-6">
+            <div class="text-sm font-bold text-slate-900">E-Mail-Versand</div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-700">
+              Die Anfrage wird serverseitig per E-Mail an <a class="bc-link" href="mailto:hello@brandcircuit.de">hello@brandcircuit.de</a> weitergeleitet.
+              Keine Speicherung in einer Datenbank dieser Website.
+            </p>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200/70 bg-white/60 p-6">
+            <div class="text-sm font-bold text-slate-900">Spam-Schutz</div>
+            <p class="mt-2 text-sm leading-relaxed text-slate-700">
+              Honeypot + Rate-Limiting auf Basis der IP-Adresse (temporäre Speicherung zur Missbrauchsabwehr).
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-slate-700">
+              Speicherdauer: ca. 10 Minuten. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Cookies / Tracking / Analyse</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Wir setzen nach aktuellem Stand keine Tracking- oder Analyse-Tools ein. Es werden keine Marketing-Cookies durch uns gesetzt.
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Empfänger / Weitergabe</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Eine Weitergabe erfolgt nur, soweit dies zur Bereitstellung (Hosting) oder Bearbeitung Ihrer Anfrage (E-Mail-Versand) erforderlich ist,
+          oder sofern eine gesetzliche Verpflichtung besteht.
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Ihre Rechte</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung (Art. 18 DSGVO),
+          Datenübertragbarkeit (Art. 20 DSGVO) und Widerspruch (Art. 21 DSGVO).
+        </p>
+        <p class="mt-3 text-sm leading-relaxed text-slate-700">
+          Beschwerderecht bei einer Aufsichtsbehörde (Art. 77 DSGVO).
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">TLS/SSL</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Diese Website nutzt TLS/SSL (https) zur verschlüsselten Übertragung.
+        </p>
+      </div>
+
+      <div class="bc-card p-8">
+        <h2 class="text-lg font-bold text-slate-900">Aktualität</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-700">
+          Diese Datenschutzerklärung wird bei Bedarf angepasst, um rechtliche Anforderungen oder Änderungen an den Diensten zu berücksichtigen.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+

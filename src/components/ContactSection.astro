@@ -1,0 +1,88 @@
+---
+type Props = {
+  id?: string;
+  heading?: string;
+  namePlaceholder?: string;
+  emailPlaceholder?: string;
+  companyPlaceholder?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+};
+
+const {
+  id = 'contact',
+  heading = 'Kontakt',
+  namePlaceholder = 'Name',
+  emailPlaceholder = 'E-Mail',
+  companyPlaceholder = 'Firma (optional)',
+  messagePlaceholder = 'Nachricht',
+  submitLabel = 'Nachricht senden'
+} = Astro.props as Props;
+---
+
+<section id={id} class="bc-section scroll-mt-24">
+  <div class="mx-auto max-w-lg">
+    <div class="text-center mb-8">
+      <h2 class="bc-h2">{heading}</h2>
+    </div>
+
+    <form
+      class="grid gap-6 rounded-3xl border border-slate-200/70 bg-white/70 p-8 shadow-sm backdrop-blur md:p-10"
+      method="post"
+      action="/api/contact.php"
+    >
+      <div class="grid gap-6">
+        <div>
+          <label class="sr-only" for="name">{namePlaceholder}</label>
+          <input class="bc-input py-3" id="name" name="name" autocomplete="name" placeholder={namePlaceholder} required />
+        </div>
+
+        <div>
+          <label class="sr-only" for="email">{emailPlaceholder}</label>
+          <input
+            class="bc-input py-3"
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder={emailPlaceholder}
+            required
+          />
+        </div>
+      </div>
+
+      <div>
+        <label class="sr-only" for="company">{companyPlaceholder}</label>
+        <input
+          class="bc-input py-3"
+          id="company"
+          name="company"
+          autocomplete="organization"
+          placeholder={companyPlaceholder}
+        />
+      </div>
+
+      <div>
+        <label class="sr-only" for="message">{messagePlaceholder}</label>
+        <textarea
+          class="bc-input min-h-48 py-3"
+          id="message"
+          name="message"
+          placeholder={messagePlaceholder}
+          required
+        ></textarea>
+      </div>
+
+      <div class="hidden" aria-hidden="true">
+        <label class="sr-only" for="website">Website</label>
+        <input id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="flex justify-center pt-2">
+        <button class="bc-btn bc-btn-primary w-full" type="submit">{submitLabel}</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+

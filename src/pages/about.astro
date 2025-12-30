@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout
+  title="About · BrandCircuit"
+  description="BrandCircuit arbeitet on-the-ground in Berlin: saubere Execution, ethische Sales, langfristige Owner-Relationships."
+>
+  <Hero
+    eyebrow="About"
+    heading="Execution vor Ort. Klar, fair, langfristig."
+    subheading="BrandCircuit ist auf Berlin fokussiert — weil Nähe, Geschwindigkeit und Beziehungen im Field Sales den Unterschied machen."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/process', label: 'Vorgehen' }}
+  />
+
+  <section class="py-10">
+    <h2 class="bc-h2">Wofür wir stehen</h2>
+    <FeatureGrid
+      features={[
+        {
+          title: 'Ethische Sales',
+          description:
+            'Keine Tricks, kein Druck. Wir wollen, dass Owner euch wieder sehen wollen — nicht, dass sie euch vermeiden.'
+        },
+        {
+          title: 'On-the-ground',
+          description:
+            'Wir sind vor Ort, sprechen mit Ownern, lösen Blocker und sorgen für saubere Umsetzung — nicht nur „Decks“.'
+        },
+        {
+          title: 'Fokus statt Streuung',
+          description:
+            'Berlin, Ring-Fokus, 80/20 Outlets. Erst Proof und Rotation, dann skalieren.'
+        },
+        {
+          title: 'Transparenz',
+          description:
+            'Klare Updates, klare Next steps. Ihr bekommt Realität, nicht Wunschdenken.'
+        }
+      ]}
+    />
+  </section>
+
+  <section class="py-10">
+    <h2 class="bc-h2">Arbeitsweise</h2>
+    <div class="mt-6 grid gap-6 lg:grid-cols-2">
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Was ihr erwarten könnt</div>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
+          <li>Klare Zielsetzung (Pilot, KPI/Signal, Fokus-Bezirke)</li>
+          <li>Sauberer Ablauf (Mapping → Listing → Execution → Reporting)</li>
+          <li>Owner-Relationships als Asset</li>
+          <li>Iteratives Lernen, kontrolliertes Scale</li>
+        </ul>
+      </div>
+      <div class="bc-card-muted">
+        <div class="text-sm font-semibold text-slate-950">Was wir nicht machen</div>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
+          <li>„100 Türen in 2 Tagen“ ohne Nachsteuerung</li>
+          <li>Unsaubere Konditionen/Versprechen</li>
+          <li>Aktionen ohne Kontext und Feedback-Schleife</li>
+          <li>Tracking/Datensammelei ohne Bedarf</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Wenn ihr Berlin ernsthaft aufbauen wollt"
+    description="Schickt uns Produkt + Zielkunde + aktueller Stand. Wir geben euch einen klaren Startplan."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/services', label: 'Services' }}
+  />
+</BaseLayout>
+
+

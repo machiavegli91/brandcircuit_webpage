@@ -1,0 +1,43 @@
+---
+type Props = {
+  title: string;
+  description?: string;
+  primaryCta: { href: string; label: string };
+  secondaryCta?: { href: string; label: string };
+};
+
+const { title, description, primaryCta, secondaryCta } = Astro.props as Props;
+---
+
+<section class="bc-section">
+  <div class="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-slate-950 p-8 text-white shadow-sm md:p-10">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-600/25 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-200/15 blur-3xl"
+    ></div>
+
+    <div class="max-w-2xl">
+      <h2 class="text-pretty text-2xl font-semibold tracking-tight md:text-3xl">{title}</h2>
+      {description ? <p class="mt-4 text-sm leading-relaxed text-slate-200">{description}</p> : null}
+    </div>
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+      <a href={primaryCta.href} class="bc-btn bc-btn-primary">
+        {primaryCta.label}
+      </a>
+      {secondaryCta ? (
+        <a
+          href={secondaryCta.href}
+          class="bc-btn border border-white/15 bg-white/10 text-white hover:bg-white/15"
+        >
+          {secondaryCta.label}
+        </a>
+      ) : null}
+    </div>
+  </div>
+</section>
+
+

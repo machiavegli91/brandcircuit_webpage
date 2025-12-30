@@ -1,0 +1,38 @@
+---
+description: Task tracking rules (tasks/tasks.json) + doc trigger integration
+alwaysApply: true
+---
+
+## Task tracking: source of truth
+
+- Use `tasks/tasks.json` as the source of truth for task progress.
+- If `tasks/tasks.json` does not exist, create it with content `[]`.
+
+## Status updates (mandatory after completion)
+
+- After completing a **task** or **sub-task**:
+  - Identify the correct ID:
+    - Main task: `task_id`
+    - Sub-task: `sub_task_id`
+  - Update its `status` to `"done"` in `tasks/tasks.json`.
+  - Persist the file immediately.
+
+## Session start behavior
+
+- At the start of a new session:
+  - Read `tasks/tasks.json`
+  - Prioritize unfinished items (`status !== "done"`) respecting dependencies.
+
+## Documentation trigger integration (only main tasks)
+
+- When a **main task** is set to `"done"`:
+  - Check its `documentation_required`.
+  - If `documentation_required` is a non-null string, trigger the documentation workflow (see `@documentation_workflow.mdc`).
+- Sub-tasks are **never** auto-documented (even if they contain `documentation_required`).
+
+## Source spec
+
+- Follow `@taskPrompt.txt` for:
+  - The exact `tasks/tasks.json` shape
+  - The `docs/docs.json` entry schema
+

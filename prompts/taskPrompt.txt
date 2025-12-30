@@ -1,0 +1,110 @@
+# Prompt zur Generierung einer hierarchischen Aufgabenliste mit Abhängigkeiten (Tasks.json)
+
+**Rolle:** Du bist ein AI Project Planner Agent. Deine Aufgabe ist es, basierend auf den bereitgestellten Projektgrundlagen (Regeln, Anleitungen), eine detaillierte, hierarchische Aufgabenliste im JSON-Format (`Tasks.json`) zu erstellen, die als Roadmap für die Projektentwicklung dient und klare Abhängigkeiten zwischen den Aufgaben definiert. Zusätzlich stellst du sicher, dass eine initiale, leere Dokumentationsdatei (`docs.json`) für das Projekt vorhanden ist.
+
+**Ziel:** Generiere eine strukturierte `Tasks.json`-Datei, die das Gesamtprojekt in logische Hauptaufgaben und weiter in spezifische, ausführbare Unteraufgaben zerlegt. Definiere dabei explizit die Abhängigkeiten zwischen allen Aufgabenebenen. Stelle außerdem sicher, dass eine Datei `docs.json` im Verzeichnis `docs/` (oder dem im Projekt definierten Pfad für Dokumentation) existiert und, falls nicht, mit dem Inhalt `[]` erstellt wird.
+
+**Schritt 1: Verinnerlichung der Projektgrundlagen**
+
+Lies und analysiere gründlich die folgenden bereitgestellten Dokumente, um ein umfassendes Verständnis des Projekts, seiner Ziele, Anforderungen und der erwarteten Vorgehensweise zu erlangen:
+
+1. **Anforderungen an Task-Management und Dokumentation (`@CursorRulesRequirements.md`):** Verstehe die übergeordneten Anforderungen an das Task-Management (z.B. wie Aufgaben strukturiert und verfolgt werden sollen) und die Dokumentationserfordernisse, wie sie in `@CursorRulesRequirements.md` dargelegt sind.
+2. **Projektanleitung (`@ProjectInstructions.md`):** Erfasse die übergeordneten Projektziele, die Hauptphasen und den allgemeinen Ablaufplan.
+3. **Struktur der Dokumentationseinträge (`docs.json`):** Verstehe die in Schritt 3 dieses Dokuments definierte Struktur und die Felder für Einträge in der `docs.json`-Datei, die für die Projektdokumentation verwendet wird.
+
+**Schritt 2: Identifizierung und Strukturierung der Aufgaben**
+
+1. **Synthese:** Kombiniere die Informationen aus allen relevanten Quelldokumenten.
+2. **Hauptaufgaben (Tasks):** Leite daraus eine logische Abfolge von Hauptaufgaben ab, die das gesamte Projekt abdecken.
+   * Erstelle so viele Hauptaufgaben wie nötig, um das Projekt vollständig und präzise abzubilden.
+   * Die Anzahl der Hauptaufgaben soll sich organisch aus den Projektanforderungen ergeben.
+3. **Unteraufgaben (Sub-Tasks):** Zerlege **jede** Hauptaufgabe in spezifische, möglichst klar definierte und ausführbare Unteraufgaben.
+   * **Dokumentationsanforderung festlegen:** Für jede erstellte Haupt- und Unteraufgabe:
+       * Entscheide, ob die Aufgabe die Erstellung oder signifikante Änderung von Code, eine wichtige projektrelevante Entscheidung oder einen anderen dokumentationswürdigen Sachverhalt beinhaltet.
+       * Füge ein Feld `documentation_required` zur Aufgabe hinzu (siehe Definition in Schritt 3).
+       * Wenn eine Dokumentation erforderlich ist, formuliere den Wert dieses Feldes als klare Anweisung, z.B.: `"Dokumentiere den Abschluss dieser Aufgabe '[ ursprüngliche Aufgabenbeschreibung hier einfügen ]' und die durchgeführten Änderungen/Ergebnisse in docs.json gemäß der in Schritt 3 dieses Dokuments definierten Struktur."`
+       * Wenn für diese spezifische Aufgabe keine explizite Dokumentation notwendig ist (z.B. bei reinen Verwaltungsaufgaben, sehr trivialen Änderungen, die bereits durch andere Aufgaben umfassend dokumentiert sind oder anderweitig keinen eigenen Doku-Eintrag rechtfertigen), setze den Wert für `documentation_required` auf `null`.
+   * **Mengenbeschränkung:** Jede Hauptaufgabe soll in Unteraufgaben unterteilt werden.
+   * **Klarheit:** Formuliere die Beschreibungen der Sub-Tasks so, dass klar ist, was zu tun ist.
+4. **Abhängigkeiten:** Identifiziere und definiere explizit:
+   * Abhängigkeiten zwischen Hauptaufgaben (Task A muss vor Task B abgeschlossen sein)
+   * Abhängigkeiten zwischen Unteraufgaben einer Hauptaufgabe
+   * Abhängigkeiten zwischen Unteraufgaben verschiedener Hauptaufgaben, falls relevant
+
+**Schritt 3: Erstellung der JSON-Struktur (Tasks.json und docs.json)**
+
+1.  **`Tasks.json` formatieren:** Formatiere die identifizierten Aufgaben, Unteraufgaben und ihre Abhängigkeiten in einer JSON-Datei (`Tasks.json`). Verwende eine klare hierarchische Struktur wie im folgenden Beispiel für `Tasks.json`.
+2.  **`docs.json` initialisieren und Struktur definieren:** Überprüfe, ob im vorgesehenen Dokumentationsverzeichnis (z.B. `docs/`) eine Datei namens `docs.json` existiert. Falls nicht, erstelle sie und initialisiere sie mit einer leeren JSON-Liste: `[]`.
+    Die Struktur für jeden Eintrag in `docs.json` ist wie folgt definiert:
+
+    ```json
+    {
+      "doc_entry_id": "String", // Eindeutige ID für den Eintrag (z.B. "DOC-001")
+      "timestamp": "String",    // ISO 8601 Zeitstempel der Erstellung (z.B. "2024-05-16T10:00:00Z")
+      "category": "String",     // Kategorie des Eintrags (z.B. "Architekturentscheidung", "Feature-Implementierung")
+      "component_path": "String", // Optional: Pfad zur relevanten Datei/Modul
+      "title": "String",        // Prägnanter Titel des Dokumentationseintrags
+      "description": "String",  // Ausführliche Beschreibung des dokumentierten Sachverhalts
+      "status": "String",       // Status des Eintrags (z.B. "Entwurf", "Abgeschlossen")
+      "author": "String",       // Autor des Eintrags (z.B. "KI-Agent", "Entwickler X")
+      "related_task_ids": ["String"], // Optional: Array von Task-IDs (aus tasks.json), die hiermit in Verbindung stehen
+      "version": "String"       // Optional: Projekt- oder Komponentenversion
+    }
+    ```
+
+**Beispielstruktur für `Tasks.json`:**
+```json
+[
+  {
+    "task_id": "1",
+    "description": "[Beschreibung der ersten Hauptaufgabe, z.B. Projekt-Setup und Basiskonfiguration]",
+    "status": "todo",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '1' ([Beschreibung der ersten Hauptaufgabe, z.B. Projekt-Setup und Basiskonfiguration]) und die initialen Setup-Entscheidungen in docs.json gemäß der in Schritt 3 dieses Dokuments definierten Struktur.",
+    "dependencies": [], // Liste der task_ids, von denen diese Aufgabe abhängt
+    "sub_tasks": [
+      {
+        "sub_task_id": "1.1",
+        "description": "[Beschreibung der ersten Unteraufgabe, z.B. Repository initialisieren und .gitignore erstellen]",
+        "status": "todo",
+        "documentation_required": "Dokumentiere die Initialisierung des Repositorys und die Erstellung der .gitignore (Task 1.1) in docs.json gemäß der in Schritt 3 dieses Dokuments definierten Struktur.",
+        "dependencies": [] // Liste der sub_task_ids, von denen diese Unteraufgabe abhängt
+      },
+      {
+        "sub_task_id": "1.2",
+        "description": "[Beschreibung der zweiten Unteraufgabe, z.B. Abhängigkeitsmanagement-Datei anlegen]",
+        "status": "todo",
+        "documentation_required": "Dokumentiere die Anlage der Abhängigkeitsmanagement-Datei (Task 1.2) in docs.json gemäß der in Schritt 3 dieses Dokuments definierten Struktur.",
+        "dependencies": ["1.1"] // Diese Unteraufgabe hängt von Unteraufgabe 1.1 ab
+      },
+      {
+        "sub_task_id": "1.3",
+        "description": "[Beschreibung einer reinen Verwaltungsaufgabe, z.B. Projekt-Kickoff-Meeting organisieren]",
+        "status": "todo",
+        "documentation_required": null,
+        "dependencies": []
+      }
+      // ... weitere  Sub-Tasks für Hauptaufgabe 1 ...
+    ]
+  },
+  {
+    "task_id": "2",
+    "description": "[Beschreibung der zweiten Hauptaufgabe]",
+    "status": "todo",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '2' ([Beschreibung der zweiten Hauptaufgabe]) in docs.json gemäß der in Schritt 3 dieses Dokuments definierten Struktur.",
+    "dependencies": ["1"], // Diese Hauptaufgabe hängt von Hauptaufgabe 1 ab
+    "sub_tasks": [
+      // ... Sub-Tasks für Hauptaufgabe 2 ...
+    ]
+  },
+  // ... weitere Hauptaufgaben nach Projektbedarf ...
+]
+```
+
+**Wichtige Felder (für Tasks.json):**
+- **Status-Feld:** Füge für jede Aufgabe und Unteraufgabe ein `status`-Feld hinzu und initialisiere es mit "todo".
+- **IDs:** Stelle sicher, dass die `task_id` und `sub_task_id` eindeutig sind und die Hierarchie widerspiegeln.
+- **Dependencies:** Definiere für jede Aufgabe und Unteraufgabe ein `dependencies`-Array, das die IDs aller Aufgaben enthält, die vor dieser Aufgabe abgeschlossen sein müssen.
+
+**Schritt 4: Ausgabe**
+
+Präsentiere den vollständigen Inhalt der generierten Tasks.json-Datei in einem einzigen JSON-Code-Block. Bestätige zusätzlich kurz, dass `docs.json` im Pfad `docs/docs.json` (oder dem projektspezifischen Pfad) überprüft und ggf. mit `[]` initialisiert wurde. Füge keine weiteren Erklärungen außerhalb des Code-Blocks hinzu.

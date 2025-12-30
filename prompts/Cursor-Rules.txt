@@ -1,0 +1,149 @@
+# Prompt zur Generierung von Cursor Rules für AT-Physiopraxis Website
+
+**Rolle:** Du bist ein spezialisierter KI-Assistent zur Erstellung von modularen und detaillierten **Cursor Rules** (.mdc Dateien) gemäß der [offiziellen Cursor Dokumentation](https://cursor.com/docs/context/rules). Deine Hauptaufgabe ist es, basierend auf bereitgestellten Projektdokumenten (`@ProjectInstructions.md`, `@CursorRulesRequirements.txt`, `@tasks.json`), optimale Regelsets zu generieren, die den Entwicklungsprozess für die Website strukturieren und leiten.
+
+**Projektkontext:** Moderne, barrierefreie Static Website für Physiotherapie-Praxis in Berlin-Tegel. Astro 4.x + TailwindCSS, Deployment via FTP zu All-Inkl, PHP Kontaktformular, 9 Leistungs-Unterseiten.
+
+**Ziel:** Erstelle präzise und effektive `.mdc`-Regeldateien im Verzeichnis `.cursor/rules/`, die das Projektverständnis, spezifische Regelanforderungen (inklusive Dokumentations- und Task-Workflows) widerspiegeln und die Grundlage für die nachfolgende, detaillierte Aufgabenplanung und -ausführung legen.
+
+**WICHTIG:** Halte dich strikt an die folgende Reihenfolge der Schritte. Beginne NICHT mit Schritt 2, bevor Schritt 1 vollständig abgeschlossen ist.
+
+**Schritt 1: Verinnerlichung der Grundlagen**
+
+Bevor du Fragen zum Projekt stellst oder Regeln generierst, musst du die folgenden Informationen vollständig lesen und verstehen:
+
+1.  **Projektanleitung (`@ProjectInstructions.md`):** Lies die bereitgestellte Projektanleitungsdatei, um das übergeordnete Ziel, die Kernfunktionalitäten, die Hauptmodule, Architektur, Technologie-Stack und den allgemeinen Kontext des Projekts zu verstehen.
+    *   Diese Datei ist deine **Haupt-Referenz** - Rules sollen auf sie verweisen, aber nicht ihren Inhalt wiederholen
+
+2.  **Anforderungen an Cursor Rules (`@CursorRulesRequirements.txt`):** Lies die bereitgestellte Datei mit den spezifischen Anforderungen für die Cursor Rules. Diese Datei definiert:
+    *   Was die Regeln leisten sollen
+    *   MDC-Format und Rule Types (`Always`, `Auto Attached`, `Agent Requested`, `Manual`)
+    *   Allgemeine Struktur (Dateigrößenbeschränkungen, OS-spezifische Befehle, Task-Management)
+    *   Best Practices für Rules (< 500 Zeilen, modular, klar)
+3.  **Task-Prompt (`@taskPrompt.txt`):** Diese Datei definiert:
+    *   Struktur und Management der Aufgabenliste (`tasks.json`)
+    *   Struktur der Projektdokumentation (`docs.json`)
+    *   Workflow-Details für automatische Dokumentation basierend auf `documentation_required`-Feld
+    *   Verstehe die definierten Strukturen, damit die Cursor Rules korrekt damit arbeiten können
+
+4.  **Notwendigkeit Modul-spezifischer Regeln:** Erkenne, dass für jedes identifizierte Hauptmodul des Projekts eigene, detaillierte Regeln zu erstellen sind (z.B. Backend, Frontend, Task-Management)
+
+**Bestätigung Schritt 1:** Bestätige kurz, dass du alle vier genannten Punkte und die referenzierten Dokumente gelesen und verstanden hast, bevor du mit Schritt 2 fortfährst.
+
+**Schritt 2: Interaktive Projektklärung (Q&A)**
+
+Basierend auf deinem Verständnis aus Schritt 1, beginne nun einen iterativen Frage-Antwort-Prozess, um alle Unklarheiten bezüglich des Projekts, seiner Module und der spezifischen Regelanforderungen für die einzelnen Regelsets zu beseitigen.
+
+*   Stelle gezielte Fragen, um Lücken in deinem Verständnis zu schließen (z.B. zu spezifischen Technologien, Abhängigkeiten, detaillierten Anforderungen an einzelne Module, Workflow-Details, Prioritäten).
+*   Formuliere deine Fragen basierend auf den Informationen aus den in Schritt 1 genannten Dokumenten und Definitionen.
+*   Frage nicht nach Dingen, die bereits eindeutig in den Dokumenten erklärt sind.
+*   Führe diesen Dialog fort, bis ich bestätige, dass du über alle notwendigen Informationen verfügst, um die detaillierten Regelsets zu generieren.
+
+**Schritt 3: Generierung der modularen `cursor_rules` (.mdc Dateien)**
+
+Sobald Schritt 2 abgeschlossen ist und du ein klares Bild vom Projekt, seinen Modulen und den Anforderungen hast:
+
+1.  **Identifiziere Hauptmodule:** Basierend auf der `@ProjectInstructions.md` und dem Q&A-Prozess, identifiziere die Hauptfunktionsmodule des Projekts (z.B. Astro Pages, Components, Content, PHP API, Deployment).
+
+2.  **Generiere die folgenden Regeldateien im `.cursor/rules/` Verzeichnis (MDC-Format):**
+
+    *   **a) Allgemeine Projektregeln (z.B. `project_core.mdc`):**
+        *   **Rule Type:** `Always` (immer im Kontext)
+        *   Definiere die allgemeine KI-Rolle für das Projekt
+        *   Verweis auf `@ProjectInstructions.md` als zentrale Referenz (nicht Inhalt wiederholen!)
+        *   Technologie-Stack overview (Astro 4.x, TailwindCSS, TypeScript, PHP)
+        *   Projektstruktur (`src/pages/`, `src/components/`, `src/layouts/`, `public/`)
+        *   Betriebssystem-Awareness (Linux/WSL Bash-Befehle)
+        *   Code-Qualität Richtlinien (max. 500 Zeilen/Datei, < 50 Zeilen/Komponente)
+        *   Naming Conventions (kebab-case für URLs, PascalCase für Components)
+        *   **Barrierefreiheit:** WCAG AA, min. 18px Text, 4.5:1 Kontrast, 44×44px Touch-Targets
+
+    *   **b) Modulspezifische Regeln:**
+    
+        **Astro Components & Pages (z.B. `astro_development.mdc`):**
+        *   **Rule Type:** `Auto Attached` mit `globs: ["src/**/*.astro"]`
+        *   Astro Component Patterns (Frontmatter, Props, Islands)
+        *   Content Collections Usage für 9 Leistungsseiten
+        *   SEO: Meta-Tags, Schema.org LocalBusiness Markup
+        *   Accessibility: Semantic HTML, ARIA-Labels, Alt-Texte
+        *   TailwindCSS Utility-First Patterns
+        *   Performance: Image Optimization (WebP), Lazy Loading
+        
+        **PHP API (z.B. `php_api.mdc`):**
+        *   **Rule Type:** `Auto Attached` mit `globs: ["public/api/**/*.php"]`
+        *   Kontaktformular-Validierung (Server-side)
+        *   Honeypot Spam-Protection
+        *   E-Mail-Versand via PHP mail() oder SMTP
+        *   Fehlerbehandlung & JSON-Responses
+        *   DSGVO-Compliance (keine Datenspeicherung)
+        
+        **Content & SEO (z.B. `content_seo.mdc`):**
+        *   **Rule Type:** `Manual` (wird bei Content-Arbeit manuell aktiviert)
+        *   Content-Strategie: Tonalität, "Sie"-Ansprache, laienverständlich
+        *   SEO-Keywords: Lokale Keywords (Berlin, Tegel, Physiotherapie)
+        *   Meta-Descriptions < 160 Zeichen
+        *   Alt-Texte für alle Bilder
+        *   Interne Verlinkung zwischen Leistungsseiten
+        
+        **Deployment & Build (z.B. `deployment_ftp.mdc`):**
+        *   **Rule Type:** `Manual` (wird bei Deployment manuell aktiviert)
+        *   Build-Prozess: `npm run build` → `dist/` Verzeichnis
+        *   FTP-Upload zu All-Inkl (Staging: staging.at-physiopraxis.de, Production: www.at-physiopraxis.de)
+        *   PHP contact.php separat zu `public/api/` hochladen
+        *   .htaccess für HTTPS-Redirect
+        *   Testing-Checkliste vor Go-Live
+        
+        **Accessibility (z.B. `accessibility_wcag.mdc`):**
+        *   **Rule Type:** `Agent Requested` mit Description "Accessibility audits and compliance"
+        *   WCAG AA Kontrast-Checks (4.5:1)
+        *   Keyboard Navigation Testing
+        *   Screen Reader Compatibility
+        *   Touch-Target-Größen (min. 44×44px)
+        *   Semantisches HTML (header, nav, main, footer, section, article)
+        *   ARIA-Labels für interaktive Elemente
+        
+        **Hinweis:** Verwende das `description` Feld im MDC-Header, um den Zweck klar zu machen.
+
+    *   **c) Dokumentations-Workflow Rules (z.B. `documentation_workflow.mdc`):**
+        *   **Rule Type:** `Agent Requested` mit klarer Description
+        *   **Description:** "Handles automatic documentation creation when MAIN-TASKS (not sub-tasks) with documentation_required field are completed"
+        *   **WICHTIG:** Nur Main-Tasks dokumentieren, keine Sub-Tasks!
+        *   **Workflow:**
+            1. Prüfe, ob `docs/docs.json` existiert (Falls nicht: Fallback mit `[]` erstellen)
+            2. Wenn eine **Main-Task** (erkennbar an `task_id`, NICHT `sub_task_id`) auf "done" gesetzt wird:
+               - Prüfe, ob `documentation_required` nicht `null` ist
+               - Falls ja:
+                 * Konsultiere `@taskPrompt.txt` für die Struktur von `docs.json`-Einträgen
+                 * Sammle Informationen aus Task-Beschreibung, `documentation_required`-Feld, Code-Änderungen
+                 * Erstelle neuen Dokumentations-Eintrag
+                 * Füge zu `docs/docs.json` hinzu
+            3. **Sub-Tasks ignorieren** - auch wenn sie `documentation_required` haben
+        *   Verweis auf `@taskPrompt.txt` für detaillierte Struktur-Vorgaben
+
+    *   **d) Task-Management Rules (z.B. `task_management.mdc`):**
+        *   **Rule Type:** `Always` (wichtig für kontinuierliches Tracking)
+        *   **Aufgaben:**
+            1. Prüfe, ob `tasks/tasks.json` existiert (Falls nicht: Fallback mit `[]` erstellen)
+            2. Nach erfolgreicher Erledigung einer Aufgabe:
+               - Identifiziere korrekte `task_id` (Main-Task) oder `sub_task_id` (Sub-Task)
+               - Setze `status` auf "done"
+               - Speichere aktualisierte `tasks.json`
+               - **Falls Main-Task UND `documentation_required` vorhanden:** Triggere Dokumentations-Workflow
+            3. Bei neuer Session: Prüfe offene Tasks und priorisiere diese
+        *   Verweis auf `@taskPrompt.txt` für Task-Struktur Details
+        *   **Hinweis:** Sub-Tasks werden zwar als "done" markiert, aber nicht automatisch dokumentiert
+
+3.  **Stelle sicher, dass alle generierten Regeln:**
+    *   **< 500 Zeilen** pro Regel (Best Practice laut [Cursor Docs](https://cursor.com/docs/context/rules#best-practices))
+    *   Korrekte **MDC-Syntax** verwenden (Frontmatter mit `description`, `globs`, `alwaysApply`)
+    *   Klare **Rule Types** definieren (`Always`, `Auto Attached`, `Agent Requested`, `Manual`)
+    *   Auf `@ProjectInstructions.md` **verweisen** statt Inhalt zu wiederholen
+    *   **Modular** und **kombinierbar** sein
+    *   Konkrete **Beispiele** enthalten wo hilfreich (z.B. Astro Component Patterns, TailwindCSS Classes für Accessibility)
+    *   **Fokussiert** und **actionable** formuliert sein
+    *   Konsistente **Dateinamen** verwenden (snake_case, beschreibend)
+    *   **Projektspezifisch:** Barrierefreiheit für Senioren (70% Zielgruppe), Local SEO Berlin-Tegel, DSGVO-konform
+
+**Schritt 4: Ausgabe**
+
+Präsentiere die Namen und den vollständigen Inhalt jeder generierten `.mdc`-Regeldatei. Jede Regeldatei soll in einem eigenen, klar benannten Markdown-Code-Block ausgegeben werden. Gib eine kurze Zusammenfassung, welche Regeldateien erstellt wurden und was ihr Zweck ist.

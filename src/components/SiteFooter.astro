@@ -1,0 +1,60 @@
+---
+import Logo from './Logo.astro';
+---
+
+<footer class="border-t border-slate-200/70 bg-white/60 backdrop-blur">
+  <div class="bc-container py-12">
+    <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+      <a href="/" class="inline-flex items-center gap-2 font-semibold tracking-tight text-slate-950 mb-4">
+        <Logo class="h-7 w-7" />
+        <span>BrandCircuit</span>
+      </a>
+      <p class="text-sm text-slate-600">
+        Market Access für Premium Drinks. Ohne Umwege.
+      </p>
+      <div class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-slate-700">
+        <a
+          href="/impressum"
+          class="hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+        >
+          Impressum
+        </a>
+        <a
+          href="/datenschutz"
+          class="hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+        >
+          Datenschutz
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-slate-200/70 pt-4 text-xs text-slate-500">
+      <div class="flex w-full flex-col gap-2 md:flex-row md:items-center md:justify-between">
+        <div>© {new Date().getFullYear()} BrandCircuit</div>
+        <div>Minimal Tracking</div>
+      </div>
+
+      <div class="mt-5 flex flex-col items-center justify-center gap-2 text-center">
+        <div class="text-[11px] tracking-wide uppercase text-slate-500/90">Design and Development</div>
+        <a
+          href="https://www.eradigitalis.de/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-2 inline-flex flex-col items-center gap-2 text-slate-500 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          aria-label="Era Digitalis GmbH (öffnet externe Website)"
+        >
+          <img
+            src="/images/logoStacked02_256.png"
+            alt="Era Digitalis"
+            class="h-9 w-auto opacity-90"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="text-xs text-slate-500">Era Digitalis GmbH</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+

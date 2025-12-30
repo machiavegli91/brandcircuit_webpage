@@ -1,0 +1,213 @@
+# Anforderungen für Cursor Rules
+
+## 1. Einführung und Zweck
+
+Cursor Rules sind ein Mechanismus, um systemweite Anweisungen für den Cursor AI-Agenten zu definieren. Sie dienen als persistente Methode, um Kontext, Präferenzen und Workflows für Projekte zu kodieren. Diese Anforderungsdokument definiert die erforderlichen Elemente und Struktur für die Cursor Rules, die in diesem Projekt implementiert werden sollen.
+
+## 2. Allgemeine Informationen zu Cursor Rules
+
+### 2.1 Was sind Cursor Rules?
+
+Cursor Rules ermöglichen es, persistente und wiederverwendbare Kontextinformationen auf Prompt-Ebene bereitzustellen. Da große Sprachmodelle keine Erinnerung zwischen Vervollständigungen behalten, lösen Rules dieses Problem, indem sie konsistente Anweisungen für die KI bereitstellen.
+
+### 2.2 Typen von Cursor Rules
+
+Es gibt drei Arten von Cursor Rules:
+
+1. **Projekt-Rules**: Gespeichert in `.cursor/rules`, versionskontrolliert und auf das Codebase beschränkt.
+2. **User-Rules**: Global für die Cursor-Umgebung des Benutzers. In den Einstellungen definiert und immer angewendet.
+3. **Legacy-Format (.cursorrules)**: Noch unterstützt, aber veraltet. Projekt-Rules werden empfohlen.
+
+### 2.3 Struktur der Rules
+
+Projekt-Rules werden in `.cursor/rules` gespeichert. Jede Regel wird als Datei gespeichert und kann über Pfadmuster eingeschränkt, manuell aufgerufen oder basierend auf Relevanz eingebunden werden.
+
+Jede Regel-Datei wird im **MDC**-Format (`.mdc`) geschrieben, einem leichten Format, das Metadaten und Inhalt in einer einzigen Datei unterstützt. Es werden folgende Regeltypen unterstützt:
+
+| Regeltyp | Beschreibung |
+| --- | --- |
+| `Always` | Immer im Modellkontext enthalten |
+| `Auto Attached` | Eingeschlossen, wenn Dateien, die einem Glob-Muster entsprechen, referenziert werden |
+| `Agent Requested` | Regel steht der KI zur Verfügung, die entscheidet, ob sie einbezogen wird. Muss eine Beschreibung enthalten |
+| `Manual` | Nur eingeschlossen, wenn explizit mit `@regelname` erwähnt |
+
+#### Beispiel einer MDC-Regel:
+
+```
+---
+description: RPC Service boilerplate
+globs:
+alwaysApply: false
+---
+
+- Use our internal RPC pattern when defining services
+- Always use snake_case for service names.
+
+@service-template.ts
+```
+
+## 3. Projektspezifische Anforderungen
+
+Für dieses Projekt müssen die Cursor Rules die folgenden spezifischen Anforderungen erfüllen:
+
+### 3.1 Allgemeine KI-Rolle
+Die KI soll eine spezialisierte Rolle aus dem Bereich der Programmierung übernehmen, die auf Basis der Projektanforderungen und Best Practices definiert wird. Diese Rolle wird:
+- Auf die spezifischen Technologien und Frameworks des Projekts ausgerichtet sein
+- Die Erstellung von sauberem, lesbarem und wartbarem Code sicherstellen
+- Moderne Entwicklungspraktiken gemäß der definierten Best Practices anwenden
+- Performance- und Sicherheitsaspekte proaktiv berücksichtigen
+- Potentielle Probleme identifizieren und Lösungsvorschläge unterbreiten
+
+### 3.2 Ordnerstruktur
+
+Die Cursor Rules sollen eine flexible Ordnerstruktur berücksichtigen und kodieren, die sich an gängigen Best Practices orientiert und an verschiedene Projekttypen anpassbar ist:
+
+```
+Projektroot/
+  ├── .cursor/
+  │   └── rules/        # Hier werden die MDC-Regeldateien gespeichert
+  ├── src/              # Quellcode
+  │   ├── components/   # UI-Komponenten (für Frontend-Projekte)
+  │   ├── modules/      # Funktionale Module/Domänen
+  │   ├── services/     # Service-Schicht
+  │   ├── utils/        # Hilfsfunktionen
+  │   └── assets/       # Statische Assets
+  ├── tests/            # Testdateien
+  ├── docs/             # Dokumentation
+  └── tasks/            # Aufgabenverwaltung
+      └── tasks.json    # Aufgabendatei
+```
+
+Die Rules sollen sicherstellen, dass:
+- Neue Dateien in den entsprechenden Ordnern erstellt werden
+- Die Ordnerstruktur dynamisch an den Projekttyp angepasst werden kann
+- Importpfade korrekt auf die Ordnerstruktur verweisen
+- Branchenübliche Konventionen für das jeweilige Technologie-Ökosystem eingehalten werden
+- Die Struktur erweiterbar bleibt und mit dem Projektwachstum skalieren kann
+
+### 3.3 Task-Management Integration
+
+Die Cursor Rules müssen eine Direktive enthalten, die sicherstellt, dass die KI nach erfolgreicher Erledigung einer Aufgabe (Task/Sub-Task) diese automatisch in der `tasks/tasks.json`-Datei als "done" markiert. Konkret bedeutet dies:
+
+1. Die KI muss die `tasks.json`-Datei überwachen und ihren Fortschritt nachverfolgen
+2. Nach Abschluss jeder Aufgabe oder Teilaufgabe muss die KI:
+   - Die entsprechende Task-ID (`task_id` oder `sub_task_id`) in der `tasks.json`-Datei identifizieren
+   - Den Status dieser Aufgabe von "pending" auf "done" ändern
+   - Die Änderung in die Datei schreiben
+3. Die KI soll bei jeder neuen Sitzung prüfen, welche Aufgaben noch offen sind und diese priorisieren
+
+Diese Funktionalität soll sicherstellen, dass der Fortschritt automatisch dokumentiert wird und Nutzer den aktuellen Stand des Projekts leicht verfolgen können.
+
+### 3.4 Dokumentations-Workflow Integration
+
+**WICHTIG:** Nur der Abschluss einer **Main-Task** (nicht Sub-Tasks) soll dokumentiert werden.
+
+Die Cursor Rules müssen eine Direktive für die automatische Dokumentation enthalten:
+
+1. **Trigger:** Wenn eine **Main-Task** (erkennbar an `task_id`, nicht `sub_task_id`) auf Status "done" gesetzt wird
+2. **Prüfung:** Das Feld `documentation_required` der Main-Task prüfen
+3. **Dokumentations-Erstellung:**
+   - Wenn `documentation_required` eine Zeichenkette enthält (nicht `null`):
+     - Erstelle einen neuen Eintrag in `docs/docs.json` gemäß der in `@taskPrompt.txt` definierten Struktur
+     - Nutze den Inhalt von `documentation_required` als Anweisung für den Dokumentations-Eintrag
+   - Wenn `documentation_required` gleich `null` ist: Keine Dokumentation erforderlich
+4. **Sub-Tasks werden NICHT dokumentiert** - auch wenn sie ein `documentation_required`-Feld haben
+
+Diese Unterscheidung stellt sicher, dass nur wichtige Meilensteine (Main-Tasks) dokumentiert werden, nicht jede kleine Teilaufgabe.
+
+### 3.5 Betriebssystem-spezifische Befehle
+
+Die Cursor Rules müssen Mechanismen enthalten, um das aktuelle Betriebssystem des Benutzers zu erkennen und die entsprechenden Terminal-Befehle anzupassen. Konkret:
+
+1. Die KI soll das Betriebssystem automatisch aus der bereitgestellten Systemumgebung erkennen
+2. Bei Windows-Systemen:
+   - Powershell-Syntax verwenden
+   - Niemals `&&` als Verkettung in Befehlen verwenden
+   - Windows-spezifische Pfadsyntax (Backslashes oder korrekt entkodierte Pfade) verwenden
+3. Bei macOS/Linux-Systemen:
+   - Bash/Shell-Syntax verwenden
+   - Unix-kompatible Pfade (Forward-Slashes) verwenden
+4. Die KI soll vor der Ausführung von Befehlen prüfen, ob diese für das erkannte Betriebssystem geeignet sind
+
+Diese Funktionalität soll sicherstellen, dass der Benutzer direkt ausführbare Befehle erhält, ohne diese manuell an sein Betriebssystem anpassen zu müssen.
+
+### 3.6 Dateigrößenbeschränkung
+
+Die Cursor Rules müssen Richtlinien zur Begrenzung der Dateigröße enthalten, um die Lesbarkeit und Wartbarkeit des Codes zu verbessern sowie die Verarbeitung durch KI-Agenten zu optimieren:
+
+1. Einzelne Codedateien sollen eine maximale Länge von 500 Zeilen nicht überschreiten
+2. Bei Dateien, die diese Grenze erreichen:
+   - Logik in mehrere Dateien aufteilen, die jeweils eine klare Verantwortlichkeit haben
+   - Module nach dem Single-Responsibility-Prinzip strukturieren
+   - Gemeinsam genutzte Funktionalität in separate Hilfsdateien auslagern
+3. Klassen und Funktionen sollen ebenfalls begrenzt werden:
+   - Funktionen idealerweise unter 50 Zeilen halten
+   - Klassen nicht mehr als 200-300 Zeilen umfassen
+4. Bei komplexen Komponenten:
+   - In kleinere Unterkomponenten aufteilen
+   - Logik von Darstellung trennen
+   - Wiederverwendbare Teile extrahieren
+
+Diese Richtlinien sollen die Codequalität verbessern, die Zusammenarbeit erleichtern und sicherstellen, dass KI-Agenten den Code effektiv analysieren und bearbeiten können.
+
+## 4. Best Practices für Cursor Rules
+
+Bei der Erstellung der Rules sollen folgende [Best Practices](https://cursor.com/docs/context/rules#best-practices) beachtet werden:
+
+1. **Kompaktheit**: Rules sollten präzise und fokussiert sein. **Unter 500 Zeilen** ist ein gutes Ziel.
+2. **Modularität**: Große Konzepte sollten in mehrere, kombinierbare Rules aufgeteilt werden.
+3. **Beispiele**: Wo hilfreich, sollten konkrete Beispiele oder referenzierte Dateien enthalten sein (z.B. `@template-file.ts`).
+4. **Klarheit**: Vage Anweisungen vermeiden. Rules sollten so geschrieben sein, wie man eine klare interne Dokumentation verfassen würde.
+5. **Wiederverwendbarkeit**: Rules sollten so strukturiert sein, dass sie bei ähnlichen Prompts wiederverwendet werden können.
+6. **Scoping**: Nutze `globs` für Auto-Attached Rules, um sie nur bei relevanten Dateien zu aktivieren.
+
+## 5. Format und Speicherort
+
+### 5.1 Empfohlene Formate (in Priorität)
+
+1. **Project Rules** (`.cursor/rules/*.mdc`)
+   - MDC-Format mit Metadaten
+   - Versionskontrolliert
+   - Unterstützt Rule Types: `Always`, `Auto Attached`, `Agent Requested`, `Manual`
+   - **Primäre Wahl für dieses Projekt**
+
+2. **AGENTS.md** (Alternative für einfache Projekte)
+   - Einfaches Markdown-Format
+   - Im Projektroot oder Subdirectories
+   - Keine Metadaten-Unterstützung
+   - **Nicht für dieses Projekt** (zu komplex)
+
+3. **`.cursorrules`** (DEPRECATED)
+   - Legacy-Format
+   - Wird noch unterstützt, aber Cursor empfiehlt Migration zu Project Rules
+   - **Nicht verwenden**
+
+Referenz: [Cursor Rules Dokumentation](https://cursor.com/docs/context/rules)
+
+## 6. Nested Rules (Erweiterte Strukturierung)
+
+Für große Projekte können Rules hierarchisch organisiert werden:
+
+```
+project/
+  .cursor/rules/              # Projektweite Rules
+  packages/
+    backend/
+      .cursor/rules/          # Backend-spezifische Rules
+    frontend/
+      .cursor/rules/          # Frontend-spezifische Rules
+```
+
+Nested Rules werden automatisch angewendet, wenn Dateien in ihrem Verzeichnis referenziert werden.
+
+## 7. Spezifikation für die Umsetzung
+
+Der KI-Agent, der dieses Dokument liest, soll:
+
+1. Eine Reihe von **MDC-Regeldateien** in `.cursor/rules/` erstellen, die alle oben genannten Anforderungen erfüllen
+2. **Modulare Rules** für verschiedene Bereiche erstellen (Core, Backend, Frontend, Task-Management, Documentation)
+3. Sicherstellen, dass die Rules das Aufgabenmanagement in `tasks.json` korrekt integrieren
+4. Mechanismen zur Erkennung und Anpassung an verschiedene Betriebssysteme implementieren
+5. Die **ProjectInstructions.md** als zentrale Referenz nutzen (nicht wiederholen)
+6. Klare Rule Types definieren (`Always`, `Auto Attached`, `Agent Requested`, `Manual`)
+7. Die Regeln so strukturieren, dass sie erweiterbar und wartbar sind

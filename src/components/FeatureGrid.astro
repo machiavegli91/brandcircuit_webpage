@@ -1,0 +1,40 @@
+---
+type Feature = {
+  title: string;
+  description: string;
+  icon?: string;
+};
+
+type Props = {
+  title?: string;
+  features: Feature[];
+};
+
+const { title, features } = Astro.props as Props;
+---
+
+<section class="bc-section">
+  {title ? <h2 class="bc-h2 text-center">{title}</h2> : null}
+  <div
+    class:list={[
+      'mt-12 grid gap-8 justify-center',
+      features.length === 4 ? 'md:grid-cols-2 max-w-4xl mx-auto' : features.length > 4 ? 'md:grid-cols-2 lg:grid-cols-3' : 'md:grid-cols-2'
+    ]}
+  >
+    {features.map((f) => (
+      <div class="bc-card group flex flex-col items-center bg-white p-8 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-md">
+        {f.icon ? (
+          <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white">
+            <Fragment set:html={f.icon} />
+          </div>
+        ) : null}
+        <div>
+          <div class="text-lg font-bold text-slate-900">{f.title}</div>
+          <p class="mt-3 text-base leading-relaxed text-slate-600">{f.description}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+

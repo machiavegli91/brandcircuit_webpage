@@ -1,0 +1,96 @@
+---
+type Cta = {
+  href: string;
+  label: string;
+};
+
+type Props = {
+  id?: string;
+  eyebrow?: string;
+  heading: string;
+  headingParts?: string[];
+  subheading?: string;
+  primaryCta: Cta;
+  secondaryCta?: Cta;
+};
+
+const { id, eyebrow, heading, headingParts, subheading, primaryCta, secondaryCta } = Astro.props as Props;
+
+const headingLines =
+  headingParts && headingParts.length > 0
+    ? headingParts
+    : heading
+        .split(/<br\s*\/?>/i)
+        .map((s) => s.replace(/<\/?[^>]+(>|$)/g, '').trim())
+        .filter(Boolean);
+
+const srHeading = headingLines.length ? headingLines.join(' ') : heading.replace(/<\/?[^>]+(>|$)/g, '').trim();
+---
+
+<section id={id} class="bc-section scroll-mt-24">
+  <div class="relative overflow-hidden rounded-3xl border border-slate-200/70 bg-white/60 p-10 shadow-sm backdrop-blur md:p-16">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl"
+    ></div>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-brand-600/10 blur-3xl"
+    ></div>
+
+    {eyebrow ? (
+      <div class="mb-10 flex flex-wrap justify-center gap-2 md:justify-start" data-hero-step="3">
+        <span class="bc-badge bc-badge-brand">{eyebrow}</span>
+        <span class="bc-badge bc-badge-brand">Distributor Listings</span>
+        <span class="bc-badge bc-badge-brand">Brand Activation</span>
+      </div>
+    ) : null}
+
+    <h1 class="text-balance text-3xl font-bold leading-snug tracking-tight text-slate-900 md:text-5xl md:leading-snug lg:text-6xl lg:leading-snug" data-hero-step="1">
+      <span class="sr-only">{srHeading}</span>
+      <span aria-hidden="true" class="block">
+        {headingLines.length ? (
+          headingLines.map((line, lineIdx) => {
+            const baseOffset = headingLines.slice(0, lineIdx).reduce((acc, l) => acc + l.length + 1, 0);
+            return (
+              <span class="block">
+                {Array.from(line).map((ch, chIdx) => (
+                  <span
+                    class="bc-type-char bg-gradient-to-br from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent"
+                    style={`--d:${(baseOffset + chIdx) * 0.03}s`}
+                  >
+                    {ch === ' ' ? '\u00A0' : ch}
+                  </span>
+                ))}
+              </span>
+            );
+          })
+        ) : (
+          <span
+            class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-600 bg-clip-text text-transparent"
+            set:html={heading}
+          />
+        )}
+      </span>
+    </h1>
+
+    {subheading ? (
+      <p class="mt-10 max-w-2xl text-pretty text-base leading-relaxed text-slate-600 md:text-lg" data-hero-step="2">
+        {subheading}
+      </p>
+    ) : null}
+
+    <div class="mt-16 flex flex-col gap-4 sm:flex-row" data-hero-step="3">
+      <a href={primaryCta.href} class="bc-btn bc-btn-primary">
+        {primaryCta.label}
+      </a>
+      {secondaryCta ? (
+        <a href={secondaryCta.href} class="bc-btn bc-btn-secondary">
+          {secondaryCta.label}
+        </a>
+      ) : null}
+    </div>
+  </div>
+</section>
+
+

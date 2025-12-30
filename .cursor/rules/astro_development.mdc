@@ -1,0 +1,60 @@
+---
+description: Astro + Tailwind implementation rules for BrandCircuit pages, layouts, components, and content
+globs:
+  - "src/**/*.astro"
+  - "src/**/*.ts"
+  - "src/**/*.tsx"
+  - "src/**/*.md"
+  - "src/**/*.mdx"
+  - "astro.config.*"
+  - "tailwind.config.*"
+  - "src/content/**/*"
+alwaysApply: false
+---
+
+## Astro patterns
+
+- Prefer **static rendering**; add islands (React/Vue/etc.) only when strictly needed.
+- Use `src/layouts/` for shared structure (header/nav/footer, meta defaults).
+- Use `src/components/` for small composable units:
+  - Keep component files small (prefer < 200 lines; refactor early).
+  - Keep logic out of templates; move computed values into frontmatter.
+
+## Routing / pages (from `@ProjectInstructions.md`)
+
+- Must-have routes:
+  - `/`, `/services`, `/process`, `/case-studies`, `/about`, `/contact`, `/impressum`, `/datenschutz`
+  - Case detail routes under `/case-studies/<slug>`
+
+## SEO baseline
+
+- Every page must set:
+  - `<title>` and meta description
+  - canonical URL (if domain known)
+  - OpenGraph/Twitter tags (at least title/description)
+- Add `robots.txt` and `sitemap.xml`:
+  - Prefer Astro integrations or a build-time generator.
+- Include Schema.org where appropriate:
+  - Organization/LocalBusiness-like markup where it stays truthful and not overclaimed.
+
+## Tailwind conventions
+
+- Utility-first; avoid large custom CSS.
+- Define design tokens in `tailwind.config.*` (colors, fonts, spacing) once.
+- Ensure:
+  - touch targets ≥ 44×44
+  - focus styles visible (not removed)
+  - contrast meets WCAG AA goals
+
+## Content collections / Markdown
+
+- Use content collections for case studies and optional insights:
+  - frontmatter: title, summary, date (if relevant), slug, tags, hero image alt text
+- Ensure legal pages are simple, accessible, and indexable where required.
+
+## Images and performance
+
+- Prefer optimized formats (AVIF/WebP) and explicit dimensions.
+- Avoid shipping uncompressed large images in `public/`.
+- Lazy-load non-critical images.
+

@@ -1,0 +1,35 @@
+---
+alwaysApply: false
+---
+
+## Build output
+
+- Use the project build command (typically `npm run build`).
+- Deploy the static output directory (commonly `dist/`) to the All-Inkl webroot (e.g. `/html`).
+
+## Staging vs production
+
+- Staging: deploy to a separate directory / subdomain (e.g. `staging.brandcircuit.de`) when used.
+- Keep staging and prod config consistent (meta/canonical/robots differences must be intentional).
+
+## Contact form deployment
+
+- If using `public/api/` PHP endpoints:
+  - Ensure `.php` files are uploaded alongside static output.
+  - Validate endpoints on production HTTPS.
+- If using an external form provider:
+  - Verify recipient configuration and spam protection.
+
+## .htaccess / redirects (if applicable)
+
+- Enforce HTTPS where supported.
+- Keep www/non-www consistent with canonical strategy.
+- Provide a minimal 404 page.
+
+## Pre-flight checklist
+
+- No broken links.
+- Legal pages reachable: `/impressum`, `/datenschutz`.
+- Sitemap and robots present.
+- Form end-to-end works.
+

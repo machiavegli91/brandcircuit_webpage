@@ -1,0 +1,37 @@
+---
+description: Handles automatic documentation creation when MAIN-TASKS (not sub-tasks) with documentation_required field are completed
+alwaysApply: false
+---
+
+## Trigger condition (main tasks only)
+
+- Trigger only when a **main task** (has `task_id`) is set to `"done"` and `documentation_required !== null`.
+- Ignore sub-tasks (have `sub_task_id`) for documentation, even if they contain `documentation_required`.
+
+## docs.json existence and initialization
+
+- Ensure `docs/docs.json` exists.
+- If missing, create `docs/` (if needed) and initialize `docs/docs.json` with `[]`.
+
+## Entry creation (append-only)
+
+- Append a new entry to `docs/docs.json` using the schema in `@taskPrompt.txt`:
+  - `doc_entry_id`: next sequential ID (e.g. `DOC-001`, `DOC-002`, …).
+  - `timestamp`: ISO 8601 timestamp (UTC).
+  - `category`: choose a precise category (e.g. `"Feature-Implementierung"`, `"Bugfix"`, `"Architekturentscheidung"`, `"Deployment"`).
+  - `component_path`: include key file(s) changed (optional; prefer a primary path).
+  - `title`: short, specific.
+  - `description`: what changed, why, how to verify.
+  - `status`: `"Abgeschlossen"`.
+  - `author`: `"KI-Agent"`.
+  - `related_task_ids`: include the `task_id` that triggered the entry.
+  - `version`: optional.
+
+## Content requirements for description
+
+- Summarize:
+  - Inputs: what the task required (`documentation_required` guidance).
+  - Code changes: highest-signal diffs and affected modules.
+  - Operational notes: build/deploy steps if relevant.
+  - Verification: how it was tested (or why not).
+

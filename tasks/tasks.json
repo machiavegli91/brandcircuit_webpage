@@ -1,0 +1,452 @@
+[
+  {
+    "task_id": "1",
+    "description": "Projekt-Setup: Astro + Tailwind + TypeScript Grundgerüst (FTP-deployable Static Site)",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '1' (Projekt-Setup: Astro + Tailwind + TypeScript Grundgerüst) und die Setup-Entscheidungen (Build-Output, Basisstruktur, zentrale Konventionen) in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [],
+    "sub_tasks": [
+      {
+        "sub_task_id": "1.1",
+        "description": "Repository-Struktur anlegen (src/pages, src/layouts, src/components, src/content, public, tasks, docs)",
+        "status": "done",
+        "documentation_required": "Dokumentiere die initiale Projektstruktur (Task 1.1) und die Begründung der Ordneraufteilung in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "1.2",
+        "description": "Astro-Projekt initialisieren (TypeScript aktiv) und Basis-Build konfigurieren",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Astro-Initialisierung und die Basis-Build-Konfiguration (Task 1.2) in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "1.1"
+        ]
+      },
+      {
+        "sub_task_id": "1.3",
+        "description": "TailwindCSS integrieren (inkl. PostCSS) und Design Tokens vorbereiten",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Tailwind-Integration inkl. zentraler Token-Strategie (Task 1.3) in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "1.2"
+        ]
+      },
+      {
+        "sub_task_id": "1.4",
+        "description": "Code-Qualitäts-Basics (Format/Lint) festlegen, ohne Overhead (optional)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "1.2"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "2",
+    "description": "Designsystem light: Layout, Typografie, Farben, Spacing, Header/Footer, Responsive Navigation",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '2' (Designsystem light) inkl. Design-Tokens und Layout-Architektur in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "1"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "2.1",
+        "description": "Base Layout (`src/layouts`) erstellen: Meta defaults, Header/Nav, Footer, Main content",
+        "status": "done",
+        "documentation_required": "Dokumentiere das Base-Layout (Task 2.1) inkl. Landmark-Struktur und Meta-Defaults in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "2.2",
+        "description": "Typografie-Scale + Spacing + Container-Konventionen definieren (Tailwind tokens/utilities)",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Typografie- und Spacing-Konventionen (Task 2.2) inkl. Accessibility/Lesbarkeit-Entscheidungen in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "2.1"
+        ]
+      },
+      {
+        "sub_task_id": "2.3",
+        "description": "Header + Navigation (mobile-first, keyboard-freundlich) implementieren",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Navigation (Task 2.3) inkl. Keyboard/Fokus-Verhalten in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "2.1"
+        ]
+      },
+      {
+        "sub_task_id": "2.4",
+        "description": "Footer mit primären Conversion-Pfaden (Kontakt, Call booking, Legal) implementieren",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "2.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "3",
+    "description": "Core UI-Komponenten (klein, composable) für B2B Trust + Conversion",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '3' (Core UI-Komponenten) inkl. Komponentenliste und Wiederverwendungsprinzipien in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "2"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "3.1",
+        "description": "Hero-Komponente (klare Value Prop + primärer CTA) erstellen",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "3.2",
+        "description": "Service/Feature Grid (3–6 Kacheln) erstellen",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "3.3",
+        "description": "Process/Steps Komponente (3–6 Schritte) erstellen",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "3.4",
+        "description": "Proof/Case Study Teaser Komponente erstellen (qualitativ + optional Zahlen)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "3.5",
+        "description": "CTA-Banner/Section Komponente (Call buchen + Kontakt) erstellen",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      }
+    ]
+  },
+  {
+    "task_id": "4",
+    "description": "Must-have Seiten implementieren (Routing + Copy + CTAs)",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '4' (Must-have Seiten) inkl. Sitemap-Umsetzung und Seiten-Templates in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "2",
+      "3"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "4.1",
+        "description": "Startseite (`/`) bauen: Hero, Services, Where we operate, Process, Proof, CTA",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Startseiten-Struktur (Task 4.1) und die Conversion-Logik (CTAs, Sections) in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "4.2",
+        "description": "Services-Seite (`/services`) bauen: Module, Outcomes, Deliverables, CTA",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "4.1"
+        ]
+      },
+      {
+        "sub_task_id": "4.3",
+        "description": "Process-Seite (`/process`) bauen: Ablauf, Reporting, Ethik, CTA",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "4.1"
+        ]
+      },
+      {
+        "sub_task_id": "4.4",
+        "description": "About-Seite (`/about`) bauen: Team, Prinzipien, Arbeitsweise, CTA",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "4.1"
+        ]
+      },
+      {
+        "sub_task_id": "4.5",
+        "description": "Contact-Seite (`/contact`) bauen: Form + Call booking Link + Alternativen (mailto)",
+        "status": "done",
+        "documentation_required": "Dokumentiere die Contact-Seite (Task 4.5) inkl. Form-Felder, DSGVO-Minimalismus, Conversion-Pfade in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "4.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "5",
+    "description": "Case Studies als Content Collection + initialer Case (Acqua Reaper)",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '5' (Case Studies Collection) inkl. Schema/Frontmatter und Rendering in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "1",
+      "2"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "5.1",
+        "description": "Content Collection für Case Studies definieren (Schema, slug, title, summary, hero image alt)",
+        "status": "done",
+        "documentation_required": "Dokumentiere das Collection-Schema (Task 5.1) und die Felder für Proof/Trust in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "5.2",
+        "description": "Case Studies Index (`/case-studies`) bauen: Teaser-Liste + Filter (optional)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "5.1"
+        ]
+      },
+      {
+        "sub_task_id": "5.3",
+        "description": "Case Detail Template (`/case-studies/<slug>`) bauen: Struktur gemäß Projektanleitung",
+        "status": "done",
+        "documentation_required": "Dokumentiere das Case-Template (Task 5.3) inkl. Sections und CTA-Einbindung in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "5.1"
+        ]
+      },
+      {
+        "sub_task_id": "5.4",
+        "description": "Initiale Case Study: Acqua Reaper (kurz, ggf. 'in progress') einpflegen",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "5.3"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "6",
+    "description": "SEO/Indexability: Meta pro Seite, OpenGraph, Sitemap, robots.txt, Canonicals",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '6' (SEO/Indexability) inkl. Meta-Strategie, Sitemap/Robots-Setup und Verifikationsschritten in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "4",
+      "5"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "6.1",
+        "description": "SEO-Defaults im Layout definieren (Title template, description fallback, OG defaults)",
+        "status": "done",
+        "documentation_required": "Dokumentiere die SEO-Defaults (Task 6.1) und wie Seiten sie überschreiben in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "6.2",
+        "description": "Per-Page Meta für Must-have Seiten ergänzen (unique title/description)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "6.1"
+        ]
+      },
+      {
+        "sub_task_id": "6.3",
+        "description": "Sitemap + robots.txt implementieren (build-time) und verifizieren",
+        "status": "done",
+        "documentation_required": "Dokumentiere Sitemap/Robots Setup (Task 6.3) inkl. Pfade und Validierung in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "6.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "11",
+    "description": "Design Polish: Simple, slick, modern UI pass (global styles + components)",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '11' (Design Polish) inkl. Designsystem (Tokens/Utilities), betroffene Komponenten und Verifikationsschritten in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "2",
+      "3",
+      "4"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "11.1",
+        "description": "Global Design System in `src/styles/global.css` (Tokens, Buttons, Cards, Inputs)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "11.2",
+        "description": "Component/UI pass (Header/Footer/Hero/Cards/CTA/Form) für konsistente, moderne Optik",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": [
+          "11.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "7",
+    "description": "Kontaktformular End-to-End: Provider oder PHP Endpoint + Spam-Schutz + UX Errors",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '7' (Kontaktformular E2E) inkl. Entscheidung Provider vs PHP, Sicherheitsmaßnahmen und Testfällen in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "4"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "7.1",
+        "description": "Form-Felder finalisieren (Name, Firma, E-Mail, Nachricht, optional Budget) + DSGVO-Minimalismus",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "7.2",
+        "description": "Implementierung: External Form Provider integrieren (Option A) inkl. Honeypot",
+        "status": "cancelled",
+        "documentation_required": "Dokumentiere die Provider-Integration (Task 7.2) inkl. Konfiguration/Empfänger/Spam-Schutz in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "7.1"
+        ]
+      },
+      {
+        "sub_task_id": "7.3",
+        "description": "Alternative Implementierung: PHP Endpoint unter `public/api/` (Option B) inkl. Validation + Honeypot + JSON responses",
+        "status": "done",
+        "documentation_required": "Dokumentiere den PHP Endpoint (Task 7.3) inkl. Request/Response, Validation, Honeypot, Rate Limit Strategie in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "7.1"
+        ]
+      },
+      {
+        "sub_task_id": "7.4",
+        "description": "Client-side UX: Inline Fehler, Success State, Accessible labels, Keyboard Flow",
+        "status": "todo",
+        "documentation_required": null,
+        "dependencies": [
+          "7.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "8",
+    "description": "Legal: Impressum + Datenschutz (DSGVO) als statische Seiten",
+    "status": "done",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '8' (Legal Seiten) inkl. Quellen/Platzhalterstrategie und Verifikationshinweisen in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "1",
+      "2"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "8.1",
+        "description": "Impressum-Seite (`/impressum`) erstellen (strukturierte, scanbare Sektionen)",
+        "status": "done",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "8.2",
+        "description": "Datenschutz-Seite (`/datenschutz`) erstellen (Tracking-Policy minimal; Form/Provider abdecken)",
+        "status": "done",
+        "documentation_required": "Dokumentiere Datenschutz-Entscheidungen (Task 8.2) inkl. Form-Übertragung/Provider/PHP Endpoint in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "8.1"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "9",
+    "description": "Accessibility + Performance QA (Lighthouse ≥ 90) und Fixes",
+    "status": "todo",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '9' (QA A11y/Perf) inkl. Audit-Ergebnisse, Fixes und Re-Tests in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "4",
+      "6",
+      "7",
+      "8"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "9.1",
+        "description": "Keyboard-Navigation + Fokus-Checks auf Home/Contact (keine Traps, korrekte Reihenfolge)",
+        "status": "todo",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "9.2",
+        "description": "Kontrast-Check + Touch-Targets Check; Fixes implementieren",
+        "status": "todo",
+        "documentation_required": null,
+        "dependencies": [
+          "9.1"
+        ]
+      },
+      {
+        "sub_task_id": "9.3",
+        "description": "Lighthouse Audits (Home): Performance/A11y/Best Practices/SEO ≥ 90; Fixes iterieren",
+        "status": "todo",
+        "documentation_required": "Dokumentiere Lighthouse-Ergebnisse und Fixes (Task 9.3) inkl. Messmethode und finalen Scores in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "9.2"
+        ]
+      }
+    ]
+  },
+  {
+    "task_id": "10",
+    "description": "Deployment auf All-Inkl via FTP (Staging + Production) inkl. Redirects/HTTPS",
+    "status": "todo",
+    "documentation_required": "Dokumentiere den Abschluss dieser Hauptaufgabe '10' (Deployment FTP) inkl. Build/Upload Steps, Zielpfade, .htaccess/Redirects und Smoke-Tests in docs/docs.json gemäß taskPrompt.txt.",
+    "dependencies": [
+      "9"
+    ],
+    "sub_tasks": [
+      {
+        "sub_task_id": "10.1",
+        "description": "Build-Output validieren (dist/), relative asset paths prüfen, 404 Seite sicherstellen",
+        "status": "todo",
+        "documentation_required": null,
+        "dependencies": []
+      },
+      {
+        "sub_task_id": "10.2",
+        "description": "FTP Deployment: Staging Upload + Smoke Test (Links, Form, Legal, robots/sitemap)",
+        "status": "todo",
+        "documentation_required": "Dokumentiere das Staging Deployment (Task 10.2) inkl. Smoke-Test Checkliste und Findings in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "10.1"
+        ]
+      },
+      {
+        "sub_task_id": "10.3",
+        "description": "Production Deployment + Canonicals/Robots prüfen; SSL/HTTPS Redirect konsistent",
+        "status": "todo",
+        "documentation_required": "Dokumentiere das Production Deployment (Task 10.3) inkl. Domain/SSL/Redirect Strategie und finaler Verifikation in docs/docs.json gemäß taskPrompt.txt.",
+        "dependencies": [
+          "10.2"
+        ]
+      }
+    ]
+  }
+]
+

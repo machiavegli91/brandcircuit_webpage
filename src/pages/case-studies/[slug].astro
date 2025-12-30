@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('case-studies');
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props as {
+  entry: Awaited<ReturnType<typeof getCollection>>[number];
+};
+
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  title={`${entry.data.title} · Case Study · BrandCircuit`}
+  description={entry.data.summary}
+  ogType="article"
+>
+  <article class="py-6">
+    <header class="max-w-content">
+      <p class="text-sm font-semibold uppercase tracking-wide text-brand-700">Case Study</p>
+      <h1 class="mt-3 text-balance text-4xl font-semibold tracking-tight md:text-5xl">
+        {entry.data.title}
+      </h1>
+      <p class="mt-5 text-pretty text-lg text-slate-700">{entry.data.summary}</p>
+      <div class="mt-4 flex flex-wrap gap-2 text-xs text-slate-600">
+        {entry.data.location ? (
+          <span class="rounded-full border border-slate-200 bg-white px-3 py-1">{entry.data.location}</span>
+        ) : null}
+        <span class="rounded-full border border-slate-200 bg-white px-3 py-1">
+          {entry.data.status === 'in_progress' ? 'In progress' : 'Published'}
+        </span>
+        {entry.data.tags.map((t) => (
+          <span class="rounded-full border border-slate-200 bg-white px-3 py-1">{t}</span>
+        ))}
+      </div>
+    </header>
+
+    <div class="prose prose-slate mt-10 max-w-content">
+      <Content />
+    </div>
+  </article>
+
+  <CtaBanner
+    title="Ähnlicher Berlin-Start?"
+    description="Wenn ihr ein Premium/Healthy Getränk in Berlin pushen wollt: Wir sagen euch konkret, wie ein Pilot aussehen kann."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/call', label: 'Call buchen' }}
+  />
+</BaseLayout>
+
+

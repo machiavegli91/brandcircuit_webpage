@@ -1,0 +1,399 @@
+[
+  {
+    "doc_entry_id": "DOC-001",
+    "timestamp": "2026-01-12T22:25:45Z",
+    "category": "Projekt-Setup",
+    "component_path": "src/",
+    "title": "Repository-Struktur angelegt",
+    "description": "Grundstruktur für eine Astro-basierte, statische Website angelegt: `src/pages`, `src/layouts`, `src/components`, `src/content`, `public` (plus bereits vorhandene `tasks/` und `docs/`). Ziel: klare Trennung von Routen (Pages), Layouts, wiederverwendbaren UI-Komponenten und Content-Collections; statische Assets bleiben unter `public/` für FTP-Deployments auf All-Inkl.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "1",
+      "1.1"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-002",
+    "timestamp": "2026-01-12T22:29:19Z",
+    "category": "Projekt-Setup",
+    "component_path": "package.json",
+    "title": "Astro-Projekt initialisiert (TypeScript strict) und Build-Skripte vorhanden",
+    "description": "Astro-Projekt im Repo-Root initialisiert (Minimal-Template). TypeScript ist über `tsconfig.json` mit `astro/tsconfigs/strict` aktiv. Basis-Skripte in `package.json`: `dev`, `build`, `preview`. Das Build-Artefakt geht nach `dist/` und ist für statisches Hosting/FTP-Deploy geeignet.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "1",
+      "1.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-003",
+    "timestamp": "2025-12-12T22:31:34Z",
+    "category": "Projekt-Setup",
+    "component_path": "tailwind.config.mjs",
+    "title": "TailwindCSS via Astro (Vite) integriert; erste Design-Tokens angelegt",
+    "description": "TailwindCSS (v4) ist per `@tailwindcss/vite` in `astro.config.mjs` aktiv. Global Stylesheet liegt unter `src/styles/global.css` und wird aktuell in `src/pages/index.astro` importiert (später ins Shared Layout). Zusätzlich wurde eine erste Token-Basis in `tailwind.config.mjs` angelegt (Brand-Palette unter `colors.brand.*`) als Startpunkt für das Designsystem.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "1",
+      "1.3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-004",
+    "timestamp": "2025-12-12T22:32:36Z",
+    "category": "Projekt-Setup",
+    "component_path": "astro.config.mjs",
+    "title": "Task 1 abgeschlossen: Astro+Tailwind+TS Grundgerüst (FTP/static-ready)",
+    "description": "Astro-Projekt ist im Repo-Root vorhanden (TypeScript strict via `tsconfig.json`). TailwindCSS ist per Vite-Integration aktiv, ein globales Stylesheet (`src/styles/global.css`) existiert, und ein erster Token-Startpunkt wurde in `tailwind.config.mjs` angelegt. `package.json` enthält Build-Skripte (`build` → `dist/`) für statisches Hosting/FTP-Deployment. Minimaler Code-Qualitäts-Standard: Prettier (inkl. Astro-Parser) + TypeScript als DevDependency.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "1"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-005",
+    "timestamp": "2025-12-12T22:36:27Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/layouts/BaseLayout.astro",
+    "title": "Base Layout mit Meta-Defaults + Landmark-Struktur",
+    "description": "Shared Layout (`src/layouts/BaseLayout.astro`) eingeführt: Head mit Basis-Meta (charset, viewport, generator, title, optional description), saubere Landmark-Struktur (`header`, `main`, `footer`) sowie Skip-Link für Tastatur-Nutzer. Tailwind-Styles werden jetzt zentral im Layout importiert (statt pro Seite). Header/Footer sind als kleine Komponenten (`src/components/SiteHeader.astro`, `src/components/SiteFooter.astro`) angelegt und werden im Layout gerendert.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "2",
+      "2.1"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-006",
+    "timestamp": "2025-12-12T22:37:30Z",
+    "category": "Architekturentscheidung",
+    "component_path": "tailwind.config.mjs",
+    "title": "Container- und Typografie-Basics als Tailwind-Konventionen",
+    "description": "Tailwind-Konventionen etabliert: zentraler `.container` (centered, responsive padding, 2xl max width) in `tailwind.config.mjs` und Verwendung in Layout/Header/Footer. Zusätzlich `font-sans` als Default im Layout gesetzt (für konsistente Typografie) und `max-w-content` (65ch) als Lesbarkeits-Token vorbereitet. Ziel: konsistente Spacing-/Layout-Pattern, gute Lesbarkeit und geringe Wiederholung von `max-w-*`/`px-*` über Komponenten hinweg.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "2",
+      "2.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-007",
+    "timestamp": "2025-12-12T22:38:59Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/components/SiteHeader.astro",
+    "title": "Mobile-first Navigation (keyboard/focus-friendly)",
+    "description": "Header-Navigation so erweitert, dass sie mobile-first nutzbar ist: Desktop-Navigation bleibt ab `md`, mobile Navigation nutzt ein `details/summary` Disclosure-Pattern (ohne JS), ist per Tastatur fokussierbar und hat sichtbare Focus-Rings. Aktive Seite wird über `aria-current=\"page\"` gesetzt (basierend auf `Astro.url.pathname`).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "2",
+      "2.3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-008",
+    "timestamp": "2025-12-12T22:39:58Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/layouts/BaseLayout.astro",
+    "title": "Task 2 abgeschlossen: Designsystem light (Layout + Tokens + Navigation + Footer)",
+    "description": "Designsystem light umgesetzt: Shared Layout mit zentralem Tailwind-Import, Header/Footer als kleine Astro-Komponenten, mobile-first Navigation (keyboard/focus-friendly) und Footer mit primären Conversion-Pfaden (Kontakt + Call-Booking Placeholder + Legal). Design Tokens sind als Startpunkt in `tailwind.config.mjs` hinterlegt (Brand-Palette, Container-Konventionen, Sans-Font, Lesbarkeits-MaxWidth).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-009",
+    "timestamp": "2025-12-12T22:42:03Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/components/",
+    "title": "Task 3 abgeschlossen: Core UI-Komponenten (composable)",
+    "description": "Core-Komponenten für Trust/Conversion angelegt (klein, wiederverwendbar): `Hero.astro` (Value Prop + CTAs), `FeatureGrid.astro` (3–6 Kacheln), `Steps.astro` (Prozess), `CaseStudyTeaser.astro` (Proof-Teaser), `CtaBanner.astro` (CTA-Section). Prinzip: reine Presentational Components mit klaren Props (keine globale State-Abhängigkeit), Tailwind-Utilities pro Komponente, und Fokus-Rings für Keyboard-Nutzung.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-010",
+    "timestamp": "2025-12-12T22:45:26Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/index.astro",
+    "title": "Startseite: Sections + Conversion-Logik",
+    "description": "Startseite (`/`) zu einer strukturierten Landing ausgebaut: Hero (Primary CTA → `/contact`, Secondary → `/case-studies`), Service/Feature Grid (Leistungsversprechen konkret), \"Wo wir operieren\" (Berlin/Ring + Outlet-Typen + Priorisierung), Prozess/Steps (Ablauf in 5 Schritten), Proof (Case-Teaser) und Abschluss-CTA-Banner (Kontakt + Call). Conversion-Pfade sind in Header/Footer zusätzlich prominent verlinkt.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "4",
+      "4.1"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-011",
+    "timestamp": "2025-12-12T22:47:46Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/contact.astro",
+    "title": "Contact-Seite: DSGVO-minimal Form + Alternativen",
+    "description": "Contact-Seite (`/contact`) umgesetzt mit DSGVO-minimalen Feldern (Name, E-Mail, optional Firma, Nachricht) und klaren Alternativen (mailto + Call). Das Formular postet serverseitig an `public/api/contact.php` und nutzt einen Honeypot (`website`) zur Spam-Reduktion. Conversion-Pfade: primär Call/Contact, sekundär Mail.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "4",
+      "4.5"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-012",
+    "timestamp": "2025-12-12T22:47:46Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/",
+    "title": "Task 4 abgeschlossen: Must-have Seiten (Routing + Templates)",
+    "description": "Must-have Seiten erstellt: `/` (Landing), `/services`, `/process`, `/about`, `/contact` sowie `/call` als Booking-Placeholder. Alle Seiten nutzen das Shared Layout (`BaseLayout`) und die Core-Komponenten. Hinweis: Sitemap/robots + erweiterte SEO/OG Defaults folgen in Task 6.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "4"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-013",
+    "timestamp": "2025-12-12T22:47:46Z",
+    "category": "Feature-Implementierung",
+    "component_path": "public/api/contact.php",
+    "title": "Kontaktformular E2E: PHP Endpoint (Option B)",
+    "description": "PHP Endpoint unter `public/api/contact.php` implementiert: akzeptiert POST, validiert Pflichtfelder (name/email/message), Honeypot (`website`), best-effort Rate-Limit pro IP (rolling window via temp file) und gibt JSON Responses zurück. Versand erfolgt via `mail()` an `hello@brandcircuit.de` ohne serverseitige Speicherung der Inhalte.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "7",
+      "7.3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-014",
+    "timestamp": "2025-12-12T22:47:46Z",
+    "category": "Architekturentscheidung",
+    "component_path": "src/pages/contact.astro",
+    "title": "Provider vs PHP: Entscheidung für PHP Endpoint",
+    "description": "Entscheidung: Kontaktformular läuft über den PHP Endpoint (Option B) für All-Inkl Shared Hosting. Gründe: keine externe Abhängigkeit, minimales Tracking, volle Kontrolle über Validation/Honeypot/Rate-Limit, einfache FTP-Deploybarkeit. Testfälle: fehlende Pflichtfelder → 400, invalid email → 400, honeypot gefüllt → 200 ok (silent), Rate-Limit → 429, mail failure → 500, success → 200 ok.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "7"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-015",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Architekturentscheidung",
+    "component_path": "src/content/config.ts",
+    "title": "Case Studies Collection: Schema für Proof/Trust",
+    "description": "Astro Content Collection `case-studies` eingeführt (`src/content/config.ts`). Schema-Felder: `title`, `summary`, `status` (published|in_progress), optional `location`, optional `heroImage` (src+alt), `tags` und optional `publishedAt`. Ziel: Proof/Trust konsistent erfassen und statisch rendern (Index + Detail).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "5",
+      "5.1"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-016",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/case-studies/[slug].astro",
+    "title": "Case Detail Template: statisches Rendering + CTA",
+    "description": "Case Study Detail Template umgesetzt (`/case-studies/<slug>`): statische Pfade via `getStaticPaths()`, Rendering via `astro:content` `render()`, Headline/Summary/Tags/Status im Header und Markdown-Content als Body. Abschluss-CTA-Banner verlinkt zu `/contact` und `/call`.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "5",
+      "5.3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-017",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/case-studies/index.astro",
+    "title": "Case Studies Index: Teaser-Liste",
+    "description": "Index-Seite `/case-studies` implementiert: lädt Collection via `getCollection('case-studies')`, listet Einträge als Teaser (Titel, Summary, Status-Tag) und verlinkt auf Detailseiten.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "5",
+      "5.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-018",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/content/case-studies/acqua-reaper.md",
+    "title": "Initiale Case Study: Acqua Reaper (in progress)",
+    "description": "Initiale Case Study als Content Entry hinzugefügt (`acqua-reaper`) inkl. Summary, Status, Tags und strukturierter Sections (Ausgangslage, Ansatz, Umsetzung, Learnings, Next step). Zusätzlich ein Template-Entry (`berlin-ring-launch`) als Platzhalter für weitere Proofs.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "5",
+      "5.4"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-019",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Feature-Implementierung",
+    "component_path": "src/pages/case-studies/",
+    "title": "Task 5 abgeschlossen: Case Studies Collection + Rendering",
+    "description": "Case Studies end-to-end umgesetzt: Content Collection (`case-studies`), Index `/case-studies` und Detailseiten `/case-studies/<slug>` mit statischem Build. Proof Content startet mit `Acqua Reaper` (in progress) + Template-Entry.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "5"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-020",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "SEO/Indexability",
+    "component_path": "src/layouts/BaseLayout.astro",
+    "title": "SEO Defaults (Layout): Title/Description Fallbacks, Canonical, OG/Twitter",
+    "description": "In `BaseLayout.astro` SEO-Defaults implementiert: Title-Template (Site-Name), Fallback-Description, Canonical pro Seite sowie OpenGraph/Twitter Basis-Meta. Seiten können `description` überschreiben; Case-Study Details setzen `ogType=\"article\"`.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "6",
+      "6.1",
+      "6.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-021",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "SEO/Indexability",
+    "component_path": "src/pages/sitemap.xml.ts",
+    "title": "Sitemap (build-time) + Robots",
+    "description": "Build-time Sitemap via `src/pages/sitemap.xml.ts` (`prerender = true`) implementiert. `public/robots.txt` referenziert `https://brandcircuit.de/sitemap.xml`. `astro.config.mjs` setzt `output: 'static'` und `site` (per `SITE` env überschreibbar) für Canonicals + Sitemap.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "6",
+      "6.3"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-022",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "SEO/Indexability",
+    "component_path": "astro.config.mjs",
+    "title": "Task 6 abgeschlossen: SEO/Indexability Baseline",
+    "description": "SEO/Indexability Baseline abgeschlossen: Layout-Meta Defaults + Canonicals, unique `title/description` auf Must-have Seiten, Sitemap + robots. Verifikation: `npm run build` erzeugt `dist/sitemap.xml` und `dist/robots.txt`.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "6"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-023",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Design",
+    "component_path": "src/styles/global.css",
+    "title": "Design Polish: Simple, slick, modern UI system",
+    "description": "Neues leichtes UI-System eingeführt: Tailwind v4 `@theme` Tokens (Brand-Palette), globales Background-Gradient, sowie wiederverwendbare Utility-Klassen (`bc-btn`, `bc-card`, `bc-input`, `bc-badge`, `bc-h2`). Komponenten (Header/Hero/Cards/CTA/Footer/Form) auf konsistente, moderne Optik umgestellt.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "11",
+      "11.1",
+      "11.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-024",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Legal",
+    "component_path": "src/pages/datenschutz.astro",
+    "title": "Datenschutz: Minimaler Ansatz (DSGVO)",
+    "description": "Datenschutz-Seite `/datenschutz` implementiert. Strategie: Minimal Tracking (keine 3rd-Party Analytics Scripts), Formular-Datenübertragung via PHP Endpoint (SSL-verschlüsselt, ohne DB-Speicherung), Hoster All-Inkl. Standardtexte (Muster) eingefügt, müssen vor Go-Live mit finalen Daten geprüft werden.",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "8",
+      "8.2"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-025",
+    "timestamp": "2025-12-12T22:54:02Z",
+    "category": "Legal",
+    "component_path": "src/pages/",
+    "title": "Task 8 abgeschlossen: Legal Pages (Impressum + Datenschutz)",
+    "description": "Rechtliche Pflichtseiten (`/impressum`, `/datenschutz`) statisch implementiert und im Footer verlinkt. Inhalte sind Platzhalter basierend auf üblichen DSGVO/TMG-Standards für kleine Unternehmen ohne Shop. `noindex` per Default gesetzt (via BaseLayout Props).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "8"
+    ],
+    "version": "0.1.0"
+  },
+  {
+    "doc_entry_id": "DOC-026",
+    "timestamp": "2025-12-12T23:00:00Z",
+    "category": "Content & Design",
+    "component_path": "src/pages/index.astro",
+    "title": "Content Overhaul: Bold & Execution-First",
+    "description": "Komplette Überarbeitung der Copy auf der Startseite basierend auf dem 'Project Overview'. Fokus auf direkter Ansprache ('Eure Marke. In Berlins stärksten Kühlschränken.'), klaren Benefits ('Execution statt Powerpoint') und der 80/20 Strategie. Design wurde für mehr 'Punch' optimiert (bessere Headlines, klarere Cards).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "content-overhaul"
+    ],
+    "version": "0.1.1"
+  },
+  {
+    "doc_entry_id": "DOC-027",
+    "timestamp": "2025-12-15T11:00:00Z",
+    "category": "Content",
+    "component_path": "src/pages/index.astro",
+    "title": "Hero Content Refinement",
+    "description": "Hero-Headline und Subline basierend auf User-Feedback aktualisiert. Fokus auf 'Market Access' und 'Ohne Umwege'. Subline betont Listing, Platzierung und Follow-up Prozess in Berlin (Spätis & LEH).",
+    "status": "Abgeschlossen",
+    "author": "KI-Agent",
+    "related_task_ids": [
+      "content-hero-update"
+    ],
+    "version": "0.1.1"
+  }
+]

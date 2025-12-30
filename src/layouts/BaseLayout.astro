@@ -1,0 +1,76 @@
+---
+import '../styles/global.css';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+type Props = {
+  title: string;
+  description?: string;
+  lang?: string;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+};
+
+const SITE_NAME = 'BrandCircuit';
+const DEFAULT_DESCRIPTION =
+  'On-the-ground Execution für Premium- und Healthy Drinks in Berlin. Fokus: Berliner Ring, 80/20 Outlets, saubere Umsetzung.';
+
+const {
+  title,
+  description,
+  lang = 'de',
+  noindex = false,
+  ogType = 'website'
+} = Astro.props as Props;
+
+const fullTitle = title.includes(SITE_NAME) ? title : title === SITE_NAME ? SITE_NAME : `${title} | ${SITE_NAME}`;
+const metaDescription = description ?? DEFAULT_DESCRIPTION;
+
+const site = Astro.site ?? new URL('https://brandcircuit.de');
+const path = Astro.url.pathname;
+const canonicalPath =
+  path === '/' || path.endsWith('/') || path.endsWith('.xml') || path.endsWith('.txt') ? path : `${path}/`;
+const canonicalUrl = new URL(canonicalPath, site).toString();
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <link rel="canonical" href={canonicalUrl} />
+    <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+  </head>
+  <body class="min-h-dvh text-slate-950 antialiased">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 rounded bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow ring-1 ring-slate-200"
+    >
+      Zum Inhalt springen
+    </a>
+
+    <div id="page-content" class="min-h-dvh font-sans">
+      <SiteHeader />
+      <main id="main" class="bc-container py-10 md:py-14">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+  </body>
+</html>
+
+

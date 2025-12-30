@@ -1,0 +1,52 @@
+---
+description: PHP contact form endpoint rules (All-Inkl shared hosting) for public/api
+globs:
+  - "public/api/**/*.php"
+  - "public/**/*.php"
+alwaysApply: false
+---
+
+## Endpoint goals
+
+- Implement a minimal **POST** endpoint for contact form submission.
+- Return JSON responses with explicit HTTP status codes.
+- Store no submissions server-side (DSGVO-minimalism) unless explicitly required.
+
+## Validation (server-side mandatory)
+
+- Validate and sanitize:
+  - `name` (required, bounded length)
+  - `company` (optional, bounded length)
+  - `email` (required, valid format)
+  - `message` (required, bounded length)
+  - optional: `budget` (optional, bounded length / enum)
+- Reject unexpected fields or ignore them deterministically.
+
+## Spam protection
+
+- Honeypot field:
+  - If filled, return success-like response but do not send email (avoid signaling).
+- Basic rate limiting:
+  - Prefer simple IP+time window in temporary storage if available.
+  - If not feasible, at minimum add timing checks and stricter validation.
+
+## Email sending
+
+- Prefer a robust mechanism:
+  - SMTP if available, otherwise `mail()` with correct headers.
+- Always set:
+  - From: a controlled sender address
+  - Reply-To: user email
+  - Subject: includes project tag (e.g. `[BrandCircuit] Contact`)
+- Prevent header injection (strip CR/LF in header fields).
+
+## Security and responses
+
+- Only accept HTTPS deployments.
+- CORS: default deny; allow same-origin only.
+- Responses:
+  - 200: accepted
+  - 400: validation error
+  - 429: rate limited
+  - 500: server error (generic message)
+

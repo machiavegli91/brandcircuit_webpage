@@ -1,0 +1,98 @@
+---
+import Logo from './Logo.astro';
+
+const isEn = Astro.url.pathname === '/en' || Astro.url.pathname.startsWith('/en/');
+const base = isEn ? '/en' : '';
+
+const navItems = isEn
+  ? [
+      { href: `${base}/#services`, label: 'Services' },
+      { href: `${base}/#marketing-pr`, label: 'Marketing & PR' },
+      { href: `${base}/#where-we-operate`, label: 'Scaling' },
+      { href: `${base}/#process`, label: 'Process' },
+      { href: `${base}/#partners`, label: 'Partners' }
+    ]
+  : [
+      { href: `${base}/#services`, label: 'Services' },
+      { href: `${base}/#marketing-pr`, label: 'Marketing & PR' },
+      { href: `${base}/#where-we-operate`, label: 'Skalierung' },
+      { href: `${base}/#process`, label: 'Prozess' },
+      { href: `${base}/#partners`, label: 'Partner' }
+    ];
+
+const contactHref = `${base}/#contact`;
+const langToggleHref = isEn ? '/' : '/en/';
+const langToggleLabel = isEn ? 'DE' : 'EN';
+const langToggleAria = isEn ? 'Zur deutschen Version wechseln' : 'Switch to English version';
+---
+
+<header class="sticky top-0 z-50 border-b border-slate-200/60 bg-white/70 backdrop-blur">
+  <div class="bc-container flex items-center justify-between py-3">
+    <a href="/" class="inline-flex items-center gap-3 font-semibold tracking-tight text-slate-950">
+      <Logo class="h-10 w-10" />
+      <span class="text-base md:text-lg">BrandCircuit</span>
+    </a>
+
+    <nav aria-label="Hauptnavigation" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm font-medium text-slate-700">
+        {navItems.map((item) => (
+          <li>
+            <a
+              class="rounded-full px-3 py-2 text-slate-700 transition hover:bg-white/70 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+              href={item.href}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <details class="relative md:hidden">
+        <summary
+          class="list-none rounded-lg border border-slate-200/80 bg-white/70 px-3 py-2 text-sm font-semibold text-slate-900 shadow-sm backdrop-blur hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+          aria-label="Menü öffnen"
+        >
+          Menü
+        </summary>
+        <div
+          class="absolute right-0 mt-2 w-64 rounded-xl border border-slate-200/70 bg-white/90 p-2 shadow-lg backdrop-blur"
+          role="menu"
+        >
+          <nav aria-label="Mobile Navigation">
+            <ul class="flex flex-col gap-1 text-sm font-medium">
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    class="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-50 hover:text-slate-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2"
+                    href={item.href}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </details>
+
+      <a
+        href={contactHref}
+        class="bc-btn bc-btn-sm bc-btn-primary"
+      >
+        {isEn ? 'Contact' : 'Kontakt'}
+      </a>
+
+      <a
+        href={langToggleHref}
+        class="bc-btn bc-btn-sm bc-btn-secondary"
+        aria-label={langToggleAria}
+      >
+        {langToggleLabel}
+      </a>
+    </div>
+  </div>
+</header>
+
+

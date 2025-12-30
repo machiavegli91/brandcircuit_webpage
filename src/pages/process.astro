@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Hero from '../components/Hero.astro';
+import Steps from '../components/Steps.astro';
+---
+
+<BaseLayout
+  title="Process · BrandCircuit"
+  description="Ablauf: Mapping → Listing → Execution → Reporting → Scale. Ethisch, sauber, wiederholbar."
+>
+  <Hero
+    eyebrow="Process"
+    heading="Ein Ablauf, der wiederholbar ist."
+    subheading="Wir arbeiten mit klaren Schritten, sauberer Dokumentation und fairer Kommunikation — damit ihr schnell lernt und kontrolliert skaliert."
+    primaryCta={{ href: '/call', label: 'Call buchen' }}
+    secondaryCta={{ href: '/contact', label: 'Kontakt' }}
+  />
+
+  <Steps
+    title="Schritte"
+    steps={[
+      {
+        title: 'Zielbild & Mapping',
+        description:
+          'Zielkunden + Brand Fit → passende Outlet-Typen → 80/20 Priorisierung innerhalb Berlins (Ring-Fokus).'
+      },
+      {
+        title: 'On-site Gespräche',
+        description:
+          'Owner-Ansprache vor Ort. Klarer Pitch, faire Konditionen, keine „Tricks“, keine verbrannten Kontakte.'
+      },
+      {
+        title: 'Listing & Placement',
+        description:
+          'Platzierung/Kühlschrank/Regal – sauber dokumentiert. Wir sichern Verfügbarkeit und Sichtbarkeit.'
+      },
+      {
+        title: 'Execution & Refill',
+        description:
+          'Nachsteuerung: Refill-Routine, Handling von Blockern, Anpassungen aus Learnings (nicht nur „einmal rein“).'
+      },
+      {
+        title: 'Reporting & Scale',
+        description:
+          'Regelmäßige Updates + klare Next steps. Wenn es läuft: weitere Outlets, Frequenz, Bezirke.'
+      }
+    ]}
+  />
+
+  <section class="py-10">
+    <h2 class="bc-h2">Reporting</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Was ihr bekommt</div>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
+          <li>Neue Listings/Placements + Status</li>
+          <li>Blocker (z. B. Konditionen, Platz, Timing) + Vorschlag</li>
+          <li>Learnings aus Gesprächen (real, nicht „PR“)</li>
+          <li>Nächste Schritte (80/20)</li>
+        </ul>
+      </div>
+      <div class="bc-card-muted">
+        <div class="text-sm font-semibold text-slate-950">Warum das wichtig ist</div>
+        <p class="mt-2 text-sm text-slate-700">
+          Field Sales ohne Feedback-Schleife ist Blindflug. Reporting macht Entscheidungen schneller und sauberer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <h2 class="bc-h2">Ethik (Sales ohne verbrannte Erde)</h2>
+    <div class="mt-6 bc-card">
+      <ul class="list-disc space-y-2 pl-5 text-sm text-slate-700">
+        <li>Kein Druckverkauf, keine falschen Versprechen</li>
+        <li>Owner-Zeit respektieren: kurz, klar, vorbereitet</li>
+        <li>Langfristige Beziehungen > kurzfristige „Wins“</li>
+        <li>Saubere Umsetzung statt „wir waren mal da“</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Startet mit einem klaren Pilot"
+    description="Wenn ihr Berlin sauber aufbauen wollt: Wir definieren Fokus-Outlets, setzen um, reporten und skalieren kontrolliert."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/services', label: 'Services' }}
+  />
+</BaseLayout>
+
+

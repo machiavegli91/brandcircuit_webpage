@@ -1,0 +1,107 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import FeatureGrid from '../components/FeatureGrid.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout
+  title="Services · BrandCircuit"
+  description="Listing, Distribution, POS Execution, Sampling und Reporting für Premium/Healthy Drinks in Berlin."
+>
+  <Hero
+    eyebrow="Services"
+    heading="Sales Execution, die messbar vorankommt."
+    subheading="Wir übernehmen die Arbeit vor Ort: Outlet-Mapping, Listing, Platzierung, Refill und Reporting — fokussiert auf Berlin (Ring-Fokus) und die Outlets, die wirklich zählen."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/call', label: 'Call buchen' }}
+  />
+
+  <FeatureGrid
+    title="Module"
+    features={[
+      {
+        title: 'Outlet-Mapping & Priorisierung',
+        description:
+          'Zielkundenbild → Outlet-Typen → 80/20 Shortlist. Damit ihr nicht „überall ein bisschen“, sondern „richtig“ startet.'
+      },
+      {
+        title: 'Listing & Placement',
+        description:
+          'Gespräche vor Ort, saubere Konditionen, Platzierung/Kühlschrank-Setup. Ohne Druck, ohne verbrannte Beziehungen.'
+      },
+      {
+        title: 'Distribution & Refill',
+        description:
+          'Nachsteuerung statt One-shot: Refill-Routine, Handling von Blockern, Sicherstellung von Verfügbarkeit.'
+      },
+      {
+        title: 'POS & Visibility',
+        description:
+          'Sichtbarkeit, die Rotation erzeugt: Displays, Shelf-talkers, Kühlschrank-Ordnung, saubere Umsetzung.'
+      },
+      {
+        title: 'Sampling & Activation',
+        description:
+          'Sampling nur dort, wo es Sinn macht: Kontext/Timing/Location passend, klarer Pitch, Feedback-Schleife.'
+      },
+      {
+        title: 'Reporting',
+        description:
+          'Transparente Updates: Listings, Learnings, Blocker, nächste Schritte — damit ihr Entscheidungen trefft, nicht raten müsst.'
+      }
+    ]}
+  />
+
+  <section class="py-10">
+    <h2 class="bc-h2">Outcomes</h2>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Mehr relevante Listings</div>
+        <p class="mt-2 text-sm text-slate-600">
+          Fokus auf Outlets, die Brand Fit und Rotation liefern — nicht nur „Anzahl Türen“.
+        </p>
+      </div>
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Saubere Umsetzung</div>
+        <p class="mt-2 text-sm text-slate-600">
+          Platzierung, Verfügbarkeit und Nachsteuerung sind Teil des Jobs — nicht „optional“.
+        </p>
+      </div>
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Wiederkauf statt Strohfeuer</div>
+        <p class="mt-2 text-sm text-slate-600">
+          Owner-Relationships + Refill-Routine = nachhaltigere Umsätze als einmalige Aktionen.
+        </p>
+      </div>
+      <div class="bc-card">
+        <div class="text-sm font-semibold text-slate-950">Klarheit</div>
+        <p class="mt-2 text-sm text-slate-600">
+          Reporting und Learnings machen die nächsten Schritte offensichtlich — und sparen Zeit.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10">
+    <h2 class="bc-h2">Deliverables</h2>
+    <div class="mt-6 bc-card">
+      <ul class="list-disc space-y-2 pl-5 text-sm text-slate-700">
+        <li>Outlet-Shortlist (80/20) + Besuchsplan</li>
+        <li>Dokumentierte Listings/Placements (inkl. Blocker/Next steps)</li>
+        <li>Refill-Rhythmus + Verantwortlichkeiten</li>
+        <li>POS-Checkliste + Umsetzung (wo sinnvoll)</li>
+        <li>Regelmäßiges Reporting (kompakt, umsetzbar)</li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBanner
+    title="Passt das für eure Marke?"
+    description="Schickt kurz Kontext (Produkt, Zielkunden, aktueller Stand). Wir sagen euch konkret, wie ein Berlin-Start aussehen kann."
+    primaryCta={{ href: '/contact', label: 'Kontakt' }}
+    secondaryCta={{ href: '/process', label: 'Vorgehen ansehen' }}
+  />
+</BaseLayout>
+
+
